@@ -338,13 +338,67 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 @media(min-width:901px){.hero{padding-block:21px}.hero canvas{height:225px}.hero h1{font-size:clamp(40px,4vw,58px)}}
 @media(max-width:970px){.nvGrid{grid-template-columns:1fr}.netShell{grid-template-columns:1fr 1fr}.netShell>.nvTools{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.netShell>.nvTools small{grid-column:1/-1}#nvMap svg{max-height:440px}#nvNav button{font-size:12px}}@media(max-width:620px){.netShell{grid-template-columns:1fr}.netShell>.nvTools{grid-template-columns:1fr 1fr}#nv h2{font-size:22px}#nvNav button{white-space:normal;flex-basis:28%}#nvMap svg{min-width:0}#nv .pair{gap:6px}#nv .nvTools{padding:10px}#nv .rank{padding:7px 4px}#nv .row button{font-size:12px}.nvGrid{gap:12px}}
 #nvMap.zoomNV svg{min-width:990px}#nvMap.zoomNV{max-height:480px;overflow:auto}.mapbuttons{display:flex;gap:6px;flex-wrap:wrap}#nv .rank{cursor:pointer}#nv div.rank{cursor:default}#mailWhy{font-size:14px}.wordNV{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;border-bottom:1px solid #cee1d7;overflow-wrap:anywhere}
+.extraNav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 30px}
+.extraNav button{flex:1 1 auto;padding:12px 14px;font-weight:650}
+.extraNav .raceLink,#plusBox .ink{background:#123936;color:white}
+#nv .lane{margin:10px 0;background:#103b37;color:#f8fff3;padding:9px 13px;border-radius:12px;font-size:14px}
+.lane>div,.finish,.plusTop,.studyFoot,.unitRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#nv .finish select{width:auto;margin:0}
+#raceTime{font:700 25px/1.2 ui-monospace,monospace;letter-spacing:-1px}
+.lane i{display:inline-block;width:21px;border-radius:50%;text-align:center;color:#0d3032;font-style:normal}
+.lane small{color:#d2e4dd}
+.track{height:5px;background:#37605b;margin:7px 0;border-radius:4px;overflow:hidden}
+.track>div{height:100%}
+#plusBox{color:#143831;border:0;padding:0;background:#fff;border-radius:22px;width:min(880px,95vw);max-height:92dvh;box-shadow:0 30px 90px #061b2380}
+#plusBox::backdrop{background:#021c20b8;backdrop-filter:blur(6px)}
+.plusTop{position:sticky;top:0;z-index:3;background:#113733;color:white;flex-wrap:nowrap;padding:19px 24px}
+.plusTop h2{color:white;margin:3px 0;font-size:clamp(22px,3vw,32px)}
+.plusTop small{font:600 10px monospace;letter-spacing:1.2px;color:#bbef94}
+#plusClose{background:#ffffff1c;color:white;border:0}
+#plusPage{padding:24px}
+#plusPage button:disabled{opacity:.48;cursor:default}
+#plusPage h3{font-size:21px;line-height:1.3;margin:14px 0;color:#113733}
+#plusPage button,#plusPage select{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#plusPage select,#plusPage input{font-size:16px}
+#plusPage small{color:#47605c}
+.studyFoot{margin:15px 0 0;justify-content:flex-start}
+.studyFoot button{flex:1 1 auto}
+.studyStep{padding:13px 16px;border-left:3px solid #94bfb3;background:#f3f7f5;margin:10px 0;overflow-wrap:anywhere}
+.studyStep.focusStep{background:#eaf8d9;border-color:#469568;animation:explainIn .42s ease-out}
+@keyframes explainIn{from{opacity:.16;transform:translateY(9px)}}
+.studyStep b{display:block;font-size:17px;color:#133734;margin-bottom:4px}
+#plusPage .response{display:block;width:100%;text-align:left;margin:8px 0;line-height:1.5;padding:12px 15px}
+#plusPage .response.right{background:#dbf6c3;color:#16372e;opacity:1}
+#plusPage .response.wrong{background:#ffe0d5;color:#7c331e;opacity:1}
+.unitRow{border-bottom:1px solid #d7e2de;padding:9px 0}
+.unitRow button{text-align:left;border:none;padding:5px}
+.scoreCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.scoreCards div{padding:14px;border-radius:13px;background:#ecf5ee;overflow-wrap:anywhere}
+.scoreCards strong{display:block;font-size:clamp(18px,3vw,30px)}
+#cityCanvas{width:100%;height:clamp(270px,48vh,485px);display:block;border-radius:15px;touch-action:none;cursor:grab;background:#102f32}
+#cityCanvas:active{cursor:grabbing}
+#cityControls label{flex:1 1 100px}
+#cityControls input{width:100%}
+@media(max-width:700px){#plusPage,.plusTop{padding:14px}.scoreCards div{padding:8px;font-size:12px}.extraNav button{flex:1 1 42%;font-size:13px;padding:10px 5px}.unitRow{font-size:13px}#plusBox{max-width:96vw}#nvNav button{min-width:0}}
+@media(prefers-reduced-motion:reduce){.studyStep.focusStep{animation:none}}
+#nv .lane small{color:#d9eee6}
+#nv .lane b{color:white}
+#mapLab .lessonLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#mapLab .lessonLinks button{font-size:13px}
+#mapLab .lessonLinks[hidden]{display:none}
 </style></head><body><header class="mainbar"><button class="logo" onclick="window.scrollTo(0,0)"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#133635"/><path d="M7 24L17 9L28 23L13 18L17 9" fill="none" stroke="#c4fc87" stroke-width="2"/><g fill="#eefbdc"><circle cx="7" cy="24" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="28" cy="23" r="3"/></g></svg>NeuroVerse AI</button><div class="links"><button onclick="jump('nv')">Competition</button><button onclick="jump('hub')">Experiments</button><button onclick="go(0)">Course</button><button onclick="jump('review')">Viva & tests</button><button class="dark" onclick="tourAI(0)">▷ Present</button></div></header><main>
-<section class="hero"><div><div class="eyebrow">CASPAM &nbsp; / &nbsp; BS Artificial Intelligence</div><h1>Can you<br><em>outsmart A*?</em></h1><p>Race across a simulated BZU campus. Pick your route, challenge a search algorithm and see exactly why it chose a different road.</p><button class="lime" onclick="NV.open(1)">Play Human vs AI &nbsp; ↗</button> <button class="glass" onclick="go(0)">All 9 modules</button></div><div class="brain"><canvas id="hero" aria-label="Illustrative layered neural network"></canvas><div class="fig">FIG 01 &nbsp; / &nbsp; SIGNAL FLOW <button class="glass" id="freeze">Pause</button></div></div></section>
+<section class="hero"><div><div class="eyebrow">CASPAM &nbsp; / &nbsp; BS Artificial Intelligence</div><h1>Can you<br><em>outsmart A*?</em></h1><p>Race across a simulated BZU campus. Pick your route, challenge a search algorithm and see exactly why it chose a different road.</p><button class="lime" onclick="NV.open(1)">Play Human vs AI &nbsp; ↗</button> <button class="glass" onclick="go(0)">All 9 modules</button> <button class="glass" onclick="Plus.city(true)">▷ Watch intro</button></div><div class="brain"><canvas id="hero" aria-label="Illustrative layered neural network"></canvas><div class="fig">FIG 01 &nbsp; / &nbsp; SIGNAL FLOW <button class="glass" id="freeze">Pause</button></div></div></section>
+<nav class="extraNav" aria-label="Competition shortcuts">
+<button class="raceLink" onclick="NV.open(5)">⚑ &nbsp; Race algorithms</button><button onclick="Plus.city(false)">3D campus</button><button onclick="Plus.show(0)">Proofs</button><button onclick="Plus.show(1)">Worked examples</button><button onclick="Plus.show(2)">Viva practice</button><button onclick="Plus.show(3)">My progress</button>
+</nav>
+<dialog id="plusBox" aria-labelledby="plusTitle">
+<div class="plusTop"><div><small>NEUROVERSE &nbsp; / &nbsp; BS ARTIFICIAL INTELLIGENCE</small><h2 id="plusTitle"></h2></div><button id="plusClose" aria-label="Close panel">✕</button></div>
+<div id="plusPage"></div></dialog>
 <section id="nv">
 <div class="row"><h2>Competition labs</h2><button onclick="NV.save()">↓ Save report</button></div>
 <nav id="nvNav" aria-label="Competition experiments"></nav>
 <article class="panel" id="mapLab">
-<div class="row"><div><div class="over">BZU · schematic campus</div><h2 id="mapTitle"></h2></div><div class="mapbuttons"><button onclick="this.textContent=document.getElementById('nvMap').classList.toggle('zoomNV')?'Fit map':'Enlarge'">Enlarge</button><button id="tiltNV" onclick="NV.tilt()">Plan view</button></div></div>
+<div class="row"><div><div class="over">BZU · schematic campus</div><h2 id="mapTitle"></h2></div><div class="mapbuttons"><button onclick="Plus.city(false)">3D campus</button><button onclick="this.textContent=document.getElementById('nvMap').classList.toggle('zoomNV')?'Fit map':'Enlarge'">Enlarge</button><button id="tiltNV" onclick="NV.tilt()">Plan view</button></div></div>
 <div class="nvGrid">
 <div><div id="nvMap"></div>
 <div class="nvmini">Tap a road number to edit it. Simulated minutes · No live traffic or geographic directions. Each road works in both directions.</div>
@@ -358,7 +412,7 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 <div class="pair"><label>Extra minutes<input id="nvDelay" min="0" max="30" type="number" value="0"></label><label><input type="checkbox" id="nvClosed"> Closed</label></div>
 <div class="lineup"><button class="dark" id="applyNV">Apply</button><button id="resetNV">Clear edits</button></div></details>
 </div></div>
-<details><summary>How the campus model works</summary>
+<div id="lessonLinks" class="lessonLinks"><button onclick="Plus.show(0)">Why A* works ↗</button><button onclick="Plus.show(1)">Calculate this route with A* ↗</button></div><details><summary>How the campus model works</summary>
 <p>Locations form vertices and roads form edges. Horizontal and vertical streets take 2 minutes to walk or 1 by shuttle before delays. The two express roads span three blocks and cost three base units. The shuttle model ignores waiting and uses the same roads. Scenarios add delays or remove edges. Manual edits override a road’s scenario delay until cleared or the scenario changes.</p>
 <p>A* uses h = Manhattan blocks to the destination × base minutes. Each edge costs at least its Manhattan length times that rate. By the triangle inequality h(u) ≤ cost(u,v) + h(v). Subtracting h(u) and adding h(v) to edge costs makes them nonnegative. The adjustments telescope along each path, so choosing minimum g+h is uniform-cost search on this transformed graph. A cheaper path to a finalized node would need an earlier frontier node with smaller distance, contradicting minimum selection. Thus the first goal removed is optimal. Greedy uses only h. BFS minimizes the number of roads, which can have very different costs.</p>
 <p>The search uses a linear scan of the frontier and edge list at each expansion. For V locations and E roads the computation takes O(V² + VE) time. Recording all frontier snapshots can use O(V²) space. Ties keep insertion order. The map is a teaching model inspired by BZU and uses fictional locations and timings.</p></details>
@@ -400,11 +454,11 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 <div id="deepAI" hidden></div><div id="extraAI" hidden></div></section>
 <div id="courseAI" class="layout"><aside class="panel"><h3>Course navigation</h3><div class="muted" id="progressText"></div><div class="progress"><i id="progressBar"></i></div><nav class="nav" id="nav" aria-label="Course modules"></nav></aside><section id="content" aria-live="polite"></section></div><section id="review" class="panel"><div class="eyebrow">Competition guide</div><h2>Defend your results</h2>
 <p>Start with the campus challenge. The location graph is illustrative. Click a road cost to override it. The new labs use Save report to export routes, scores and neural metrics. The experiment bench has a separate download. Then try the courier. Predict which route wins, change one cost and explain the difference. Compare learned performance to UCS before claiming success. Use the module journals for two-scenario notes and images.</p>
-<button class="dark" onclick="checksAI()">Run verification</button><p id="checksAI" role="status">Ready to check campus routing, gradients, learning, search, inference and classification.</p>
+<button onclick="Plus.show(2)">Practice viva</button> <button onclick="Plus.show(3)">My progress</button> <button class="dark" onclick="checksAI()">Run verification</button><p id="checksAI" role="status">Ready to check campus routing, gradients, learning, search, inference and classification.</p>
 <details><summary>What does the project implement?</summary><p>The browser runs JavaScript locally. The nine modules include separate Python examples. Campus courier combines classical planning and reinforcement learning. The inbox classifier learns word frequencies from labeled messages. Rule engine derives conclusions from explicit rules. Advanced experiments include a neural network, value iteration, annealing and Bayesian updates.</p><p>Download results exports the courier, classifier and rule engine as a text summary. The other course journals have individual exports. Journal entries and completion marks can remain on this device. Use synthetic data only. The campus map is fictional and the classifier is for teaching.</p></details>
 <details><summary>How should I evaluate this project?</summary><p>Use course modules for coverage, definitions, worked examples and reasoning. Demonstrate a live algorithm, compare alternative inputs, and explain a visualization. For originality, compare a learned policy and an optimal planner on the same custom map. For testing, explain why a separate shortest-path calculation helps catch implementation errors. A finite experiment demonstrates a particular input. A general guarantee needs an argument and explicit assumptions.</p></details>
 <details><summary>What could go wrong?</summary><p>A search model can omit a closure. A classifier trained on English messages can misclassify other languages. An agent trained on a fixed grid may fail after a layout change. Record failed cases, test with representative examples and keep consequential decisions under human review.</p></details></section>
-<div id="presentation" hidden><span id="cueAI"></span><button onclick="tourAI((slideAI+6)%7)">←</button><b id="nextAI"></b><button onclick="tourAI(slideAI+1)">→</button><button onclick="tourAI(-1)">Exit</button></div>
+<div id="presentation" hidden><span id="cueAI"></span><button onclick="tourAI((slideAI+7)%8)">←</button><b id="nextAI"></b><button onclick="tourAI(slideAI+1)">→</button><button onclick="tourAI(-1)">Exit</button></div>
 </main><footer>Artificial Intelligence · CASPAM · BS AI · Browser simulations are educational models, not production AI services.</footer>
 <script>
 'use strict';
@@ -836,24 +890,24 @@ function checksAI(){
  for(let mask=0;mask<32;mask++)for(let goal of ['Busy','Blocked','Detour']){
  let a=chainAI(factNames.filter((_,i)=>mask&(1<<i)),goal);let busy=(mask&3)===3,blocked=busy||(mask&12)===12;check(a.f===a.b&&a.b===(goal==='Busy'?busy:goal==='Blocked'?blocked:blocked&&!!(mask&16)),'Rule '+mask)}
  let model=fitMail('mail blue\nspam red');check(Math.abs(model('red').p-2/3)<1e-9,'Posterior');check(model('unseen').p===.5,'Prior');check(model('blue red').p===.5,'Symmetry');
- let extended=NV.verify(); $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
+ let extended=NV.verify(); $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include race route costs and all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
  }catch(e){$('checksAI').textContent='Failed after '+n+' checks · '+e.message}
 }
 let slideAI=0;
 function tourAI(i){
  NV.pause();pauseAI();stop();let nav=$('presentation');nav.hidden=i<0;document.body.classList.toggle('presentAI',i>=0);
  if(i<0){window.scrollTo(0,0);return}
- slideAI=(i+7)%7;
- $('nextAI').textContent=(slideAI+1)+' / 7';
- $('cueAI').textContent=['Compare BFS and A*. Try closing a road.','Choose a route before seeing the optimum.','Step through A*. Explain g, h and the priority.','Train for 100 epochs. Inspect validation loss and the 3D surface.','Change k from 1 to 15. Does validation improve?','Train the courier. Compare its cost with UCS.','Run verification and discuss the limitations.'][slideAI];
- if(slideAI===0){NV.open(0)}else if(slideAI===2)NV.trace();else if(slideAI===4)NV.fault();else if(slideAI<4)NV.open(slideAI);else if(slideAI===5)showAI(0);else jump('review')
+ slideAI=(i+8)%8;
+ $('nextAI').textContent=(slideAI+1)+' / 8';
+ $('cueAI').textContent=['Compare BFS and A*. Try closing a road.','Choose a route before seeing the optimum.','Step through A*. Explain g, h and the priority.','Train for 100 epochs. Inspect validation loss and the 3D surface.','Change k from 1 to 15. Does validation improve?','Train the courier. Compare its cost with UCS.','Start the race. Compare travel time with search visits.','Run verification and discuss the limitations.'][slideAI];
+ if(slideAI===0){NV.open(0)}else if(slideAI===2)NV.trace();else if(slideAI===4)NV.fault();else if(slideAI<4)NV.open(slideAI);else if(slideAI===5)showAI(0);else if(slideAI===6)NV.open(5);else jump('review')
 }
 const factNames=['Event','Peak','Rain','Works','Alternate'];
 $('factsAI').innerHTML=factNames.map((f,i)=>'<label><input type="checkbox" onchange="reasonAI()" value="'+f+'" '+([0,1,4].includes(i)?'checked':'')+'> '+f+'</label>').join('');
 $('ruleText').innerHTML=rulesAI.map(([h,...b])=>b.join(' ∧ ')+' → '+h).join('<br>');
 for(let id of ['corpusAI','queryAI','cutAI'])$(id).oninput=classifyAI;
 const NV=(()=>{
-const el=id=>document.getElementById(id),seqNV=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toFixed(3),pct=x=>(100*x).toFixed(1)+'%',names=['Main Gate','Parking','Library','CASPAM','Bus stop','Café','Science','Admin','Hostels','Sports','Arts','AI lab'],modes=['Smart Campus','Human vs AI','Explainable AI','Neural Playground','AI Failure Lab'],methodsNV=['A*','UCS','BFS','Greedy'];
+const el=id=>document.getElementById(id),seqNV=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toFixed(3),pct=x=>(100*x).toFixed(1)+'%',names=['Main Gate','Parking','Library','CASPAM','Bus stop','Café','Science','Admin','Hostels','Sports','Arts','AI lab'],modes=['Smart Campus','Human vs AI','Explainable AI','Neural Playground','AI Failure Lab','Algorithm race'],methodsNV=['A*','UCS','BFS','Greedy'];
 let walk=0,pausedRound=0,prevTick=0,phase=0;
 let tab=0,edges=[],edits={},results=[],choice=0,frame=0,slant=true,travel=[],startTime=0,score=null,turns=[],clock=null,training=null;
 const dist=(a,b)=>Math.abs(a%4-b%4)+Math.abs((a>>2)-(b>>2));
@@ -878,7 +932,7 @@ function plan(E,s,t,unit,k){
  }
  return {path,steps,cost:d[t]}
 }
-function reset(){pauseTrace();pausedRound=0;walk=0;edges=buildRoads(el('nvWeather').selectedIndex,base(),edits);results=methodsNV.map((_,k)=>plan(edges,from(),to(),base(),k));travel=[from()];startTime=0;score=null;frame=0;updateEdit();paint()}
+function reset(){haltRace();raceTime=0;pauseTrace();pausedRound=0;walk=0;edges=buildRoads(el('nvWeather').selectedIndex,base(),edits);results=methodsNV.map((_,k)=>plan(edges,from(),to(),base(),k));travel=[from()];startTime=0;score=null;frame=0;updateEdit();paint()}
 function updateEdit(){let e=edges[+el('nvRoad').value];el('nvDelay').value=e.delay;el('nvClosed').checked=e.closed}
 function point(i){let c=i%4,r=i>>2;return [slant?89+c*164+r*43:102+c*182,slant?124+r*126+c*6:123+r*132]}
 const walker=`<g id="routeWalker" pointer-events="none" aria-hidden="true">
@@ -907,8 +961,74 @@ function positionWalker(){
  el('walkerBody').setAttribute('transform','scale('+dir+' 1) translate(0 '+(-2*Math.abs(stride))+')');
  for(let [id,angle,pivot] of [['legNear',swing,-18],['legFar',-swing,-18],['armNear',-swing,-30],['armFar',swing,-30]])el(id).setAttribute('transform','rotate('+angle+' 0 '+pivot+')')
 }
+const raceColors=['#b6f56a','#74dfff','#ffac64','#f7a8e3'];
+let raceTime=0,raceRAF=0,raceSpeed=1,raceLast=0,lanes=[];
+function haltRace(){
+ cancelAnimationFrame(raceRAF);raceRAF=0;raceLast=0;
+ if(tab===5&&el('raceStart'))raceStats()
+}
+function racers(){
+ lanes=results.map((r,i)=>{
+ let t=0,legs=r.path.slice(1).map((b,j)=>{
+ let a=r.path[j],key=pairKey(a,b),cost=edges.find(e=>e.key===key).cost;
+ let path=el('nvMap').querySelector('[data-street="'+key+'"]'),len=path.getTotalLength();
+ t+=cost;return {a,b,path,len,t,cost}
+ });
+ return {r,i,legs}
+ });
+ let svg=el('nvMap').querySelector('svg');
+ if(!lanes[0].legs.length)return;
+ lanes.forEach(({i})=>{
+ svg.insertAdjacentHTML('beforeend',walker.replace(/id="(\w+)"/g,'id="$1'+i+'"').replace('#ffcf48',raceColors[i]).replace('#46e5dc',raceColors[i]).replace('</g></g>', '<circle cy="-63" r="12" fill="'+raceColors[i]+'"/><text y="-58" font-size="14" stroke="none">'+(i+1)+'</text></g></g>'))
+ });racePositions()
+}
+function racePositions(){
+ for(let {r,i,legs} of lanes){
+ if(!legs.length)continue;
+ let leg=legs.find(l=>l.t>raceTime)||legs.at(-1),u=Math.min(1,1+(raceTime-leg.t)/leg.cost);
+ let p=leg.path.getPointAtLength(leg.len*(leg.a<leg.b?u:1-u));
+ let v=point(leg.b),w=point(leg.a),side=(i-1.5)*27;
+ let vertical=Math.abs(v[1]-w[1])>80, stagger=Math.sin(Math.PI*u);
+ let x=p.x+side*(vertical?1:1-.18*stagger),y=p.y-11+side*(vertical?0:.22*stagger);
+ let stride=raceTime>=r.cost?0:Math.sin((raceTime*2+i*.4)*Math.PI);
+ el('routeWalker'+i).setAttribute('transform','translate('+x+' '+Math.max(47,y)+') scale(.73)');
+ el('walkerBody'+i).setAttribute('transform','translate(0 '+(-Math.abs(stride)*2)+')');
+ for(let [k,d,z] of [['legNear',1,-18],['legFar',-1,-18],['armNear',-1,-30],['armFar',1,-30]])el(k+i).setAttribute('transform','rotate('+stride*d*32+' 0 '+z+')');
+ }
+}
+function raceStats(){
+ let best=results[0].cost,finish=Math.max(...results.map(r=>r.cost)),ended=raceTime>=finish;
+ let winners=results.flatMap((r,i)=>r.cost===best?[methodsNV[i]]:[]);
+ el('raceStart').textContent=raceRAF?'Pause':ended?'Race again':raceTime?'Resume':'Start race';
+ el('raceTime').textContent=raceTime.toFixed(1)+' min';
+ let msg=raceTime>=best?(winners.length>1?'Tie for first · ':'Winner · ')+winners.join(' / ')+' · '+best+' min':raceRAF?'On the road':raceTime?'Race paused':'Which route will arrive first?';
+ if(el('raceResult').textContent!==msg)el('raceResult').textContent=msg;
+ for(let {r,i,legs} of lanes){
+ let next=legs.find(l=>l.t>raceTime);
+ el('meter'+i).style.width=Math.min(100,100*raceTime/r.cost)+'%';
+ el('place'+i).textContent=next?'→ '+names[next.b]:'Arrived';
+ }
+}
+function raceFrame(t){
+ if(raceLast)raceTime+=Math.max(0,t-raceLast)*raceSpeed/500;
+ raceLast=t;let end=Math.max(...results.map(r=>r.cost));
+ if(raceTime>=end){raceTime=end;raceRAF=0;raceLast=0}else raceRAF=requestAnimationFrame(raceFrame);
+ racePositions();raceStats()
+}
+function raceLab(){
+ const live=el('nvLive'),info=el('mapInfo');
+ el('mapTitle').textContent='Algorithm race';
+ info.innerHTML='<b id="raceResult" role="status"></b><div class="nvmini">All four routes start together. The lowest travel time wins. Visits count search steps, including the goal. They do not add travel time.</div>';
+ if(!results[0].path.length||from()===to()){live.innerHTML='<p>Choose different locations connected by open roads.</p>';el('raceResult').textContent=from()===to()?'Already at destination':'No route available';return}
+ live.innerHTML='<div class="finish"><strong id="raceTime"></strong><select id="pace" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div><div class="lineup"><button id="raceStart" class="dark"></button><button id="raceReset">Reset</button></div>'+results.map((r,i)=>'<div class="lane"><div><b><i style="background:'+raceColors[i]+'">'+(i+1)+'</i> '+methodsNV[i]+'</b><span id="place'+i+'"></span></div><div class="track"><div id="meter'+i+'" style="background:'+raceColors[i]+'"></div></div><div><small>'+r.steps.length+' visits · '+(r.path.length-1)+' roads</small><strong>'+r.cost+' min</strong></div></div>').join('');
+ el('pace').value=raceSpeed;el('pace').onchange=()=>raceSpeed=+el('pace').value;
+ el('raceStart').onclick=()=>{if(raceRAF)return haltRace();if(raceTime>=Math.max(...results.map(r=>r.cost)))raceTime=0;raceRAF=requestAnimationFrame(raceFrame);raceStats()};
+ el('raceReset').onclick=()=>{haltRace();raceTime=0;racePositions();raceStats()};
+ raceStats()
+}
+
 function drawMap(){
- let r=results[choice],duel=tab===1,why=tab===2,f=r.steps[frame],route=duel?travel:why&&frame<r.steps.length-1?[]:r.path;
+ let r=results[choice],duel=tab===1,why=tab===2,f=r.steps[frame],route=tab===5?[]:duel?travel:why&&frame<r.steps.length-1?[]:r.path;
  let has=(p,e)=>p.some((x,i)=>i&&pairKey(p[i-1],x)===e.key);
  let shapes='',labels='',nodes='';
  for(let [i,e] of edges.entries()){
@@ -926,10 +1046,10 @@ function drawMap(){
  nodes+='<rect x="-61" y="-12" width="122" height="33" rx="10" fill="'+color+'"/><text font-size="17" y="10">'+name+'</text></g>'
  });
  el('nvMap').innerHTML='<svg viewBox="0 -13 750 491" role="group" aria-label="Schematic campus graph" font-family="system-ui" fill="#123635" font-weight="650" text-anchor="middle"><defs><pattern width="19" height="19" patternUnits="userSpaceOnUse" id="dotsNV"><circle cx="3" cy="3" r="1" fill="#a2e4ce" opacity=".18"/></pattern></defs><rect width="750" height="478" fill="url(#dotsNV)"/>'+shapes+labels+nodes+(why&&r.path.length?walker:'')+'</svg>';
- if(why&&r.path.length)positionWalker()
+ if(why&&r.path.length)positionWalker();if(tab===5)racers()
 }
 function paint(){
- drawMap();let r=results[choice],target=to(),src=from(),live=el('nvLive'),info=el('mapInfo'),a=results[0];
+ drawMap();el('lessonLinks').hidden=tab===1;if(tab===5)return raceLab();let r=results[choice],target=to(),src=from(),live=el('nvLive'),info=el('mapInfo'),a=results[0];
  el('mapTitle').textContent=['Find the quickest route','Can you match A*?','Why this move?'][tab];
  if(tab===0){
  live.innerHTML='<div class="rank"><span>Solver</span><span>Min</span><span>Roads</span><span>Visits</span></div>'+results.map((p,i)=>'<button class="rank '+(i===choice?'picked':'')+'" data-pick="'+i+'"><span>'+methodsNV[i]+'</span><span>'+(p.path.length?p.cost:'—')+'</span><span>'+(p.path.length?p.path.length-1:'—')+'</span><span>'+p.steps.length+'</span></button>').join('')+'<p class="nvmini">Select a solver to trace its route. Tap a location to set the destination or a road cost to edit it.</p><button class="dark" data-act="why">Explain this route →</button>';
@@ -977,7 +1097,7 @@ function bindMap(){
  else if(tab===1)moveNV(+node.dataset.place);else{el('nvTo').value=node.dataset.place;reset()}};
  el('nvLive').onchange=e=>{if(e.target.id==='traceType'){choice=e.target.selectedIndex;reset()}};
  el('nvLive').onclick=e=>{
- let b=e.target.closest('button');if(!b)return;
+ let b=e.target.closest('button');if(!b||tab===5)return;
  if(b.dataset.pick!==undefined){choice=+b.dataset.pick;paint();return}
  if(b.dataset.stop!==undefined){moveNV(+b.dataset.stop);return}
  let a=b.dataset.act,end=results[choice].steps.length-1;
@@ -1158,18 +1278,18 @@ function failView(i){
  }
 }
 function defaults(){el('nvFrom').value=0;el('nvTo').value=3;el('nvWeather').selectedIndex=0;el('nvMode').selectedIndex=0;edits={};choice=0;reset()}
-function pause(){pauseTrace();stopNet();if(tab===2&&results.length)paint()}
+function pause(){haltRace();pauseTrace();stopNet();if(tab===2&&results.length)paint()}
 function open(i,scroll=true){
  if(tab===1&&i!==1&&startTime&&!score)pausedRound=performance.now();pause();pauseAI();stop();tab=i;walk=0;
  if(i===1&&pausedRound){startTime+=performance.now()-pausedRound;pausedRound=0}el('nvRoads').open=false;
- el('mapLab').hidden=i>2;el('neuralNV').hidden=i!==3;el('failNV').hidden=i!==4;
+ el('mapLab').hidden=i>2&&i!==5;el('neuralNV').hidden=i!==3;el('failNV').hidden=i!==4;
  Array.from(el('nvNav').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- if(i<3){frame=0;paint()}else if(i===3)renderNet();else failView(fault);
+ if(i<3||i===5){frame=0;paint()}else if(i===3)renderNet();else failView(fault);
  if(scroll)jump('nv')
 }
 function save(){
  let rows=['NeuroVerse AI · competition report',new Date().toISOString(),modes[tab],'Schematic BZU campus · synthetic minutes',list([from(),to()]),el('nvWeather').value+' · '+el('nvMode').value,...edges.map(e=>list([e.a,e.b])+' '+(e.closed?'closed':e.cost+' min')),...results.map((r,i)=>methodsNV[i]+' '+(r.path.length?list(r.path)+' '+r.cost+' min':'unreachable')+' · visits '+r.steps.length),'Completed challenge scores (minutes) '+turns.map(t=>t.cost+' vs '+t.best+' in '+t.time+'s').join(', '),el('mapInfo').innerText,'Neural playground · '+el('netSet').value+' · noise '+el('noiseNV').value+' · '+nn.shape.join('–')+' · '+el('actNV').value+' · current rate '+el('rateNV').value,'epoch,train_loss,validation_loss,train_accuracy,validation_accuracy',...nn.history.map(([a,b],i)=>[i,a.loss,b.loss,a.acc,b.acc].join(','))];
- if(tab===4)rows.push(failures[fault],...Array.from(el('failBody').querySelectorAll('input,select')).map(x=>x.id+' = '+x.value),el('failBody').innerText);
+ if(tab===5&&from()!==to()&&results[0].path.length)rows.push('Race clock '+raceTime.toFixed(2)+' min','Fastest route(s) '+methodsNV.filter((m,i)=>results[i].cost===results[0].cost).join(', ')+' · '+results[0].cost+' min');if(tab===4)rows.push(failures[fault],...Array.from(el('failBody').querySelectorAll('input,select')).map(x=>x.id+' = '+x.value),el('failBody').innerText);
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='NeuroVerse-experiment.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 function verify(){
@@ -1178,7 +1298,16 @@ function verify(){
  let e=buildRoads(s,unit),d=seqNV(12).map(i=>seqNV(12).map(j=>i===j?0:Infinity));
  for(let x of e)if(!x.closed)d[x.a][x.b]=d[x.b][x.a]=x.cost;
  for(let k=0;k<12;k++)for(let i=0;i<12;i++)for(let j=0;j<12;j++)d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
- for(let i=0;i<12;i++)for(let j=0;j<12;j++)for(let k=0;k<2;k++)assert(plan(e,i,j,unit,k).cost===d[i][j],'Map shortest path')
+ for(let i=0;i<12;i++)for(let j=0;j<12;j++)for(let k=0;k<4;k++){
+ let r=plan(e,i,j,unit,k);
+ if(k<2)assert(r.cost===d[i][j],'Map shortest path');
+ let total=0;
+ for(let p=1;p<r.path.length;p++){
+ let road=e.find(x=>!x.closed&&x.key===pairKey(r.path[p-1],r.path[p]));
+ total+=road?road.cost:Infinity
+ }
+ assert(isFinite(d[i][j])?r.path[0]===i&&r.path.at(-1)===j&&isFinite(total)&&total===r.cost&&total>=d[i][j]:!r.path.length,'Race route and time')
+ }
  }
  assert(!plan(buildRoads(0,2).map(x=>({...x,closed:true})),0,3,2,0).path.length,'Disconnected graph');
  for(let k of [0,1,2]){
@@ -1197,13 +1326,234 @@ function init(){
  el('failTabs').onclick=e=>{if(e.target.dataset.fail)failView(+e.target.dataset.fail)};
  bindMap();bindNet();open(0,false)
 }
-init();return {open,pause,save,verify,defaults,tilt(){slant=!slant;el('tiltNV').textContent=slant?'Plan view':'3D view';drawMap()},trace(){choice=0;open(2)},fault(){fault=0;open(4)}}
+init();return {campus:()=>({names,edges,results,from:from(),to:to(),choice,tab}),open,pause,save,verify,defaults,tilt(){slant=!slant;el('tiltNV').textContent=slant?'Plan view':'3D view';drawMap()},trace(){choice=0;open(2)},fault(){fault=0;open(4)}}
 })();
 
 resetCity();restoreMail();reasonAI();
 document.addEventListener('DOMContentLoaded',()=>{
  $('deepAI').append(document.querySelector('.ij-studio'));$('extraAI').append(document.querySelector('details.ijx'));showAI(0,false)
 });
-document.addEventListener('keydown',e=>{if($('presentation').hidden||e.target.closest('input,textarea,select'))return;if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)){e.preventDefault();tourAI(e.key==='Escape'?-1:(slideAI+(e.key==='ArrowRight'?1:6))%7)}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('presentation').hidden||e.target.closest('input,textarea,select'))return;if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)){e.preventDefault();tourAI(e.key==='Escape'?-1:(slideAI+(e.key==='ArrowRight'?1:7))%8)}});
 
-</script></body></html>
+</script><script>
+const Plus=(()=>{
+const get=id=>document.getElementById(id),panel=get('plusBox'),page=get('plusPage');
+let autoplay=0,cinema=0,session=null,localOK=true;
+let state={name:'',trials:[],read:[]};
+try{let raw=JSON.parse(localStorage.getItem('nv-student-v3'));if(raw&&Array.isArray(raw.trials)&&Array.isArray(raw.read))state=raw}catch{localOK=false}
+function persist(){try{localStorage.setItem('nv-student-v3',JSON.stringify(state))}catch{localOK=false}}
+function cleanup(){clearInterval(autoplay);autoplay=0;cancelAnimationFrame(cinema);cinema=0}
+panel.onclose=cleanup;get('plusClose').onclick=()=>panel.close();
+function box(title){
+ cleanup();NV.pause();pauseAI();stop();get('plusTitle').textContent=title;page.innerHTML='';
+ if(!panel.open)panel.showModal();panel.scrollTop=0
+}
+const proofs=[
+['Why A* finds a minimum-time route','For this finite campus graph, h(u) is the base travel time per grid step times Manhattan distance to the goal.',
+['1 · Bound a single road','Let b be the base minutes per step. Every open road (u,v) costs c(u,v) = b·d(u,v) + delay, with delay ≥ 0. This also covers the two curved shortcuts.'],
+['2 · Establish consistency','In each coordinate, the absolute difference between two endpoints is at most the sum of the differences through v. Adding the coordinates gives d(u,t) ≤ d(u,v) + d(v,t). Thus h(u) ≤ c(u,v) + h(v), and h(t) = 0.'],
+['3 · Reweight the edges','Set c′(u,v) = c(u,v) + h(v) − h(u) ≥ 0. Along any route from s to x the intermediate terms cancel. Its new cost is g(x) + h(x) − h(s). Sorting by this cost gives exactly the A* priority order.'],
+['4 · Prove each removal is final','The source has cost zero. Suppose all earlier removals were optimal and a cheaper route exists to the next removed vertex x. On that route the first unsettled vertex has already been offered its prefix cost by its settled predecessor. Nonnegative new costs make that prefix cheaper than x, contradicting the removal order.'],
+['5 · Return to original minutes','For all routes to the same goal the change in cost is the same constant, −h(s). The cheapest reweighted route is therefore also cheapest in minutes. If no goal is reachable, the finite frontier empties.']],
+['Why BFS minimizes road count','Assume a finite graph. Mark a vertex when it first enters the first-in, first-out queue.',
+['1 · Base case','The start has distance 0. Its undiscovered neighbors enter the queue at distance 1.'],
+['2 · Inductive step','Assume all vertices at distance k have been discovered before any of them is processed. The queue processes them before the new vertices at k + 1. Every vertex at distance k + 1 has a predecessor at distance k on a shortest path, so it is discovered during this layer.'],
+['3 · Exclude a shorter route','A newly discovered neighbor cannot have distance ≤ k, since all such vertices were already discovered. Its recorded distance is exactly k + 1. Induction proves the claim for every reachable layer.'],
+['4 · Check the limit','A single road of 18 minutes beats a five-road route in road count. If the five roads total 12 minutes, BFS can still take 6 extra minutes.']],
+['Why alpha-beta pruning preserves minimax','Assume a finite two-player, alternating, zero-sum game tree with the same leaf values for both searches.',
+['1 · Define the bounds','MAX chooses the largest child value and MIN chooses the smallest. Alpha records a lower bound available to MAX along the path. Beta records an upper bound available to MIN.'],
+['2 · Cut a MIN branch','If MIN has seen a child worth at most alpha, the final minimum cannot rise above alpha. A MAX ancestor already has an option at least that good. Further children cannot improve the root decision value.'],
+['3 · Cut a MAX branch','If MAX finds a child worth at least beta, more children can only keep or raise that maximum. A MIN ancestor already has an option worth at most beta.'],
+['4 · Conclude','Leaves return their exact scores. Working up the tree, each skipped remainder is irrelevant by one of these bounds. The root value matches full minimax, though tied moves can differ.']],
+['Why a linear classifier cannot solve XOR','Predict 1 when w₁x₁ + w₂x₂ + b ≥ 0. XOR labels exactly the two single-one inputs positive.',
+['1 · Start at (0,0)','The correct label is 0, so b < 0.'],
+['2 · Require both positives','At (1,0) and (0,1), w₁ + b ≥ 0 and w₂ + b ≥ 0. Adding gives w₁ + w₂ + 2b ≥ 0.'],
+['3 · Derive a contradiction','At (1,1) the score is at least −b > 0. This forces label 1, but XOR requires 0. No such linear threshold exists.'],
+['4 · Construct a nonlinear solution','Let s = x₁ + x₂. The expression ReLU(s) − 2 ReLU(s − 1) gives 0, 1, 0 at s = 0, 1, 2 respectively. Two hidden ReLU units suffice.']]
+];
+function examples(){
+ let {results,edges,names,from,to}=NV.campus(),r=results[0],sum=0;
+ let route=['A* on your current map',names[from]+' → '+names[to]+' · current road settings'];
+ if(!r.path.length)route.push(['No open route','A* exhausted the frontier. Locations visited = '+r.steps.length+'. Reopen a road and try again.']);
+ else{
+ route.push(['1 · Initial priority','The starting cost g = 0. The lower bound h = '+r.steps[0][0].h+' minutes, so f = g + h = '+r.steps[0][0].value+'.']);
+ r.path.slice(1).forEach((v,i)=>{let u=r.path[i],cost=edges.find(e=>e.a===u&&e.b===v||e.b===u&&e.a===v).cost,h=r.steps.find(s=>s[0].u===v)[0].h;let old=sum;sum+=cost;
+ route.push([(i+2)+' · '+names[u]+' → '+names[v],'g = '+old+' + '+cost+' = '+sum+' min. At this stop h = '+h+', so f = '+sum+' + '+h+' = '+(sum+h)+'.'])});
+ route.push(['Compare routes','A* took '+sum+' minutes across '+(r.path.length-1)+' roads. BFS took '+results[2].cost+' minutes. Difference = '+(results[2].cost-sum)+' minutes. These are route stops, not the full search order.'])
+ }
+ return [route,
+ ['Minimax with a cutoff','MAX chooses between two MIN nodes. Left leaves are 3 and 5. Right leaves are 2 and 9.',
+ ['1 · Evaluate the left child','MIN returns min(3, 5) = 3. MAX now has alpha = 3.'],
+ ['2 · Inspect the right child','The first score is 2. The right minimum is at most 2, so beta = 2 ≤ alpha = 3. Skip 9.'],
+ ['3 · Verify independently','Full minimax gives max(min(3, 5), min(2, 9)) = max(3, 2) = 3. Pruning evaluates three of four leaves.']],
+ ['Naive Bayes spam score','In a toy vocabulary, P(spam) = 0.4, P(free | spam) = 0.75 and P(free | mail) = 0.10. Observe the single token “free”.',
+ ['1 · Compute both weights','Spam = 0.4 × 0.75 = 0.30. Ordinary mail = 0.6 × 0.10 = 0.06.'],
+ ['2 · Normalize','P(spam | free) = 0.30 / (0.30 + 0.06) = 5/6 ≈ 0.8333.'],
+ ['3 · Change the threshold','At 0.80 the message is flagged. At 0.90 it remains in the inbox. The estimated probability stays the same.']],
+ ['One gradient descent update','A sigmoid neuron has x = 2, target y = 1, w = 0 and fixed bias 0. Use learning rate 0.1.',
+ ['1 · Predict','z = wx = 0. The sigmoid gives p = 1/(1 + exp(−z)) = 0.5. Loss = −ln(0.5) ≈ 0.6931.'],
+ ['2 · Differentiate','For this positive target, dL/dw = (−1/p) × p(1 − p) × x = (p − 1)x = −1.'],
+ ['3 · Update and check','w becomes 0 − 0.1(−1) = 0.1. Now z = 0.2, p ≈ 0.5498 and loss ≈ 0.5981. The loss fell on this example.']],
+ ['Classical AI · STUDENT','Translate “3 times x plus 5 equals 20” into an equation.',
+ ['1 · Parse the words','The multiplier is 3, the offset is 5 and the right side is 20. Therefore 3x + 5 = 20.'],
+ ['2 · Isolate x','Subtract 5 on both sides to get 3x = 15. Divide by 3 to get x = 5.'],
+ ['3 · Substitute','3 × 5 + 5 = 20. The equation holds. This template does not parse arbitrary word problems.']]]
+}
+function lesson(kind,index=0){
+ box(kind?'Worked examples':'Step-by-step proofs');
+ let lessons=kind?examples():proofs, [title,intro,...parts]=lessons[index],n=1;
+ page.innerHTML='<select id="topicPlus" aria-label="Lesson">'+lessons.map(([name],j)=>'<option '+(index===j?'selected':'')+'>'+name+'</option>').join('')+'</select><p>'+intro+'</p><div id="proofFrames" aria-live="polite"></div><div class="studyFoot"><button id="backStep">Back</button><button id="autoStep">Play</button><button class="ink" id="nextStep">Next</button></div>';
+ get('topicPlus').onchange=e=>lesson(kind,e.target.selectedIndex);
+ function render(){
+ if(n===parts.length){cleanup();let key=kind+'-'+index;if(!state.read.includes(key)){state.read.push(key);persist()}}
+ get('proofFrames').innerHTML=parts.slice(0,n).map(([a,b],i)=>'<div class="studyStep '+(i===n-1?'focusStep':'')+'"><b>'+a+'</b>'+b+'</div>').join('');
+ get('autoStep').disabled=parts.length===1;get('backStep').disabled=n===1;get('autoStep').textContent=autoplay?'Pause':n===parts.length?'Replay':'Play';get('nextStep').textContent=n===parts.length?'Next topic →':'Next · '+n+' / '+parts.length;
+ if(n>1)panel.scrollTop=panel.scrollHeight
+ }
+ get('backStep').onclick=()=>{cleanup();n--;render()};
+ get('nextStep').onclick=()=>{cleanup();if(n===parts.length)return lesson(kind,(index+1)%lessons.length);n++;render()};
+ get('autoStep').onclick=()=>{if(autoplay)cleanup();else{if(n===parts.length){n=1;panel.scrollTop=0}autoplay=setInterval(()=>{n++;render()},5200)}render()};render()
+}
+const bank=[
+['Which part of an expert system applies rules to known facts?','Inference engine','Knowledge base','User interface','The knowledge base stores facts and rules. The engine matches and applies them.'],
+['Given rain → wet ground and wet ground, can you conclude rain?','No, another cause is possible','Yes, by modus ponens','Yes, by contradiction','That would affirm the consequent. A sprinkler could also wet the ground.'],
+['One road costs 18 minutes. A five-road route costs 12. Which objective favors the first?','Fewest roads','Lowest travel time','Lowest accumulated cost','BFS minimizes the number of edges. Each road counts as one step.'],
+['A* sees g = 7 and h = 4. What is the priority f?','11','3','28','Add the known cost and the estimated remaining cost. The estimate can be less than the actual time.'],
+['At MIN, alpha is 5. The first child returns 3. What is safe?','Prune the remaining children','Return 5 as the exact minimum','Assume all later children exceed 3','MIN can return at most 3. MAX already has an alternative worth 5.'],
+['Why can ELIZA sound empathetic?','It matches patterns and fills response templates','It proves emotional understanding','It learns new weights after every reply','A phrase like “I feel tired” can trigger a question using “tired” without a model of emotion.'],
+['Training accuracy is 99% and validation accuracy is 61%. What should you investigate?','Overfitting or a data mismatch','Guaranteed generalization','A perfect decision boundary','Check the split and compare training and validation curves before diagnosing the cause.'],
+['What is the cosine similarity of (1, 0) and (0, 2)?','0','1','2','The dot product is zero, and both lengths are nonzero. The vectors are orthogonal.'],
+['A screening model misses 8 of 20 actual positives. What is recall?','60%','40%','80%','Recall is 12 detected positives divided by 20 actual positives. Precision would also need false positives.']
+];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(ids=bank.map((_,i)=>i)){
+ session={ids:shuffle(ids),step:0,score:0,miss:[],order:[],answer:null};question()
+}
+function question(){
+ box('Viva practice');
+ let s=session,i=s.ids[s.step];
+ if(i===undefined){
+ page.innerHTML='<h3>'+s.score+' / '+s.ids.length+' correct</h3><p>'+(s.miss.length?'Review '+s.miss.map(j=>short[j+1]).join(', ')+'.':'All answers correct. Explain one result aloud using the campus map.')+'</p><div class="studyFoot">'+(s.miss.length?'<button id="retryV">Retry missed</button>':'')+'<button id="againV">New quiz</button><button id="dashboardV" class="ink">My progress</button></div>';
+ if(s.miss.length)get('retryV').onclick=()=>quiz([...s.miss]);get('againV').onclick=()=>quiz();get('dashboardV').onclick=dashboard;return
+ }
+ let q=bank[i];if(!s.order.length)s.order=shuffle([1,2,3]);
+ page.innerHTML='<small>QUESTION '+(s.step+1)+' / '+s.ids.length+' &nbsp; · &nbsp; '+short[i+1]+' &nbsp; · &nbsp; '+s.score+' correct</small><h3>'+q[0]+'</h3><p>Answer aloud, then choose the best response.</p>'+s.order.map(k=>'<button class="response" data-answer="'+k+'">'+q[k]+'</button>').join('')+'<div id="reasonV" role="status"></div><div class="studyFoot"><button id="forwardV" class="ink" disabled>Continue →</button></div>';
+ function answer(k){
+ page.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;let j=+b.dataset.answer;if(j===1)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+ get('reasonV').innerHTML='<div class="studyStep"><b>'+(k===1?'Correct':'Correct answer · '+q[1])+'</b>'+q[4]+'</div>';get('forwardV').disabled=false
+ }
+ if(s.answer)answer(s.answer);
+ page.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(s.answer)return;let k=s.answer=+b.dataset.answer;if(k===1)s.score++;else s.miss.push(i);state.trials.push([i,k===1]);persist();answer(k)});
+ get('forwardV').onclick=()=>{s.step++;s.order=[];s.answer=null;question()}
+}
+function dashboard(){
+ box('My progress');
+ let total=state.trials.length,hits=state.trials.filter(t=>t[1]).length,weak=[];
+ page.innerHTML='<label>Display name<input type="text" id="studentV" placeholder="Your name" maxlength="42" autocomplete="off"></label><h3 id="greetingV"></h3><small id="localV"></small><div class="scoreCards"><div><strong>'+completed.size+'/9</strong>Modules marked</div><div><strong>'+state.read.length+'/9</strong>Lessons viewed</div><div><strong>'+(total?Math.round(100*hits/total)+'%':'—')+'</strong>Viva accuracy</div></div><p>'+hits+' correct across '+total+' answers, including retries. Select a module to study.</p>'+bank.map((q,i)=>{
+ let tries=state.trials.filter(a=>a[0]===i),correct=tries.filter(a=>a[1]).length;
+ if(tries.length&&!tries.at(-1)[1])weak.push(i);
+ return '<div class="unitRow"><button data-unit="'+(i+1)+'">'+(completed.has(i+1)?'✓ ':'')+(i+1)+' · '+short[i+1]+'</button><small>'+(tries.length?correct+' / '+tries.length+' correct':'Unattempted')+'</small></div>'
+ }).join('')+'<div class="studyFoot"><button class="ink" id="takeV">Viva practice</button>'+(weak.length?'<button id="focusV">Review missed ('+weak.length+')</button>':'')+'<button id="clearV">Clear practice data</button></div>';
+ let input=get('studentV');input.value=state.name;
+ function greet(){get('greetingV').textContent=state.name.trim()?'Study record for '+state.name.trim():'Your study record';get('localV').textContent=localOK?'Saved only in this browser. This record is shared by anyone using this browser profile.':'Local storage unavailable. Progress lasts for this page session.'}
+ input.oninput=()=>{state.name=input.value;persist();greet()};greet();
+ page.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{panel.close();go(+b.dataset.unit)});
+ get('takeV').onclick=()=>show(2);if(weak.length)get('focusV').onclick=()=>quiz(weak);
+ get('clearV').onclick=()=>{if(confirm('Clear this browser’s display name, lesson history and viva answers? Course completion marks will remain.')){state={name:'',trials:[],read:[]};session=null;persist();dashboard()}}
+}
+function show(i){if(i<2)lesson(i);else if(i===2){if(session)question();else quiz()}else dashboard()}
+
+function city(intro){
+ box(intro?'NeuroVerse AI':'3D campus');
+ let {names,edges,results,from,to,choice,tab}=NV.campus(),solver=tab===1||tab===5?0:choice;
+ page.innerHTML='<canvas id="cityCanvas" tabindex="0" aria-label="Animated schematic university. Drag to orbit or use the arrow keys."></canvas><div class="studyFoot" id="cityControls"><button id="orbitC" class="ink"></button><button id="resetC">Reset view</button><label>Zoom<input id="zoomC" type="range" min="75" max="175" value="100"></label><button id="enterC">Open race ↗</button></div><p id="cityRoute"></p><small>Illustrative BZU campus · Drag to orbit. Red dashes indicate a closed road. Buildings and distances are simulated.</small>';
+ const c=get('cityCanvas'),g=c.getContext('2d'),path=results[solver].path,baseAngle=-.32;
+ get('cityRoute').textContent=tab===1?'Human vs AI · Solve the route on the map.':(['A*','UCS','BFS','Greedy'][solver]+' · '+(path.length?path.map(i=>names[i]).join(' → ')+' · '+results[solver].cost+' min':'No open route'));
+ let angle=baseAngle,pitch=.84,zoom=1,drag=null,start=0,prev=0,run=false,opening=intro&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let sites=names.map((_,i)=>[(i%4-1.5)*2,(Math.floor(i/4)-1)*2]);
+ const terrain=[];
+ for(let i=0;i<110;i++){
+ let x=4.28*Math.sin(i*217.89),y=3.13*Math.cos(i*63.36);
+ if(Math.abs(x%2)> .72&&Math.abs(y)<2.32||Math.abs(Math.abs(y)-2)<.26||Math.abs(y)<.3||Math.abs(y)>2.5&&Math.abs(x)<3.25)continue;
+ terrain.push([x,y,.19+(i%5)*.03])
+ }
+ function draw(sec=0){
+ let W=c.clientWidth,H=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(!W||!H)return;
+ if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+ g.setTransform(dpr,0,0,dpr,0,0);
+ let bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#09272d');bg.addColorStop(1,'#285c56');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ let scale=Math.min(W/10.95,H/8.35)*zoom,C=Math.cos(angle),S=Math.sin(angle),U=Math.cos(pitch),V=Math.sin(pitch);
+ function depth(x,y,z=0){return (x*S+y*C)*U+z*V}
+ function P(x,y,z=0){let k=scale*17/(17-depth(x,y,z));return [W*.5+(x*C-y*S)*k,H*.44+((x*S+y*C)*V-z*U)*k]}
+ function poly(points,fill,stroke,line=1){g.beginPath();points.forEach((p,i)=>g[i?'lineTo':'moveTo'](...P(...p)));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}}
+ function rect(x,y,w,l,z=0){return [[x-w,y-l,z],[x+w,y-l,z],[x+w,y+l,z],[x-w,y+l,z]]}
+ poly(rect(0,0,4.65,3.46,-.24),'#062326');poly(rect(0,0,4.65,3.46),'#448579','#76aa8f',2);
+ for(let i=0;i<9;i++)for(let j=0;j<7;j++)poly(rect(i-4,j-3,.494,.49),['#498e75','#478972','#40836f'][(i+j*2)%3]);
+ for(let e of edges){
+ let [x,y]=sites[e.a],[u,v]=sites[e.b],bend=e.b-e.a===3?(e.a===0?-2:2):0;
+ let on=tab!==1&&path.some((a,i)=>i&&((path[i-1]===e.a&&a===e.b)||(path[i-1]===e.b&&a===e.a)));
+ g.beginPath();g.moveTo(...P(x,y));g.quadraticCurveTo(...P((x+u)/2,(y+v)/2+bend),...P(u,v));
+ g.strokeStyle='#adb9a2';g.lineWidth=scale*.29;g.stroke();g.strokeStyle='#203c44';g.lineWidth=scale*.23;g.stroke();
+ g.strokeStyle=e.closed?'#ff826b':on?'#daff68':'#afc9bb';g.lineWidth=on||e.closed?scale*.085:1;g.setLineDash(on?[]:[4,4]);g.stroke();g.setLineDash([])
+ }
+ let objects=terrain.map(([x,y,h])=>({x,y,h})).concat(sites.map(([x,y],i)=>({x:x+.34,y:y-.36,i})));
+ objects.sort((a,b)=>depth(a.x,a.y)-depth(b.x,b.y));
+ function block(x,y,w,l,z,h,roof,wall){
+ let a=rect(x,y,w,l,z),b=rect(x,y,w,l,z+h);
+ for(let j of [C>=0?2:0,S>=0?1:3]){
+ let k=(j+1)%4;
+ poly([a[j],a[k],b[k],b[j]],j%2?'#4d7278':wall);
+ if(h>.3)for(let floor=.12;floor<h-.06;floor+=.21){
+ let pt=(t,f)=>[a[j][0]*(1-t)+a[k][0]*t,a[j][1]*(1-t)+a[k][1]*t,z+f];
+ for(let n=0;n<4;n++){let t=.07+n*.23;poly([pt(t,floor),pt(t+.15,floor),pt(t+.15,floor+.085),pt(t,floor+.085)],n===2?'#fff3af':'#245364')}
+ }
+ }
+ poly(b,roof,'#e1faf142',.6)
+ }
+ for(let {x,y,i,h} of objects){
+ if(i===undefined){
+ let [a,b]=P(x,y,h);g.fillStyle='#205443';g.beginPath();g.ellipse(a,b+h*scale*.62,h*scale*.65,h*scale*.35,0,0,7);g.fill();
+ g.beginPath();g.arc(a,b,h*scale*.55,0,7);g.fillStyle='#1d6553';g.fill();g.beginPath();g.arc(a-1,b-2,h*scale*.42,0,7);g.fillStyle='#9ac669';g.fill();continue}
+ let Ht=[.34,.12,.69,.96,.26,.44,.87,.93,.84,.19,.6,1.08][i],color=i===to?'#ff9b77':i===from?'#cbff84':i%3===0?'#ffd9a8':'#e3f2dd';
+ poly(rect(x+.09,y+.13,.35,.28),'#113d3866');
+ if(i===0){for(let j of [-.24,.24])block(x+j,y,.06,.1,0,.42,color,'#ebc393');block(x,y,.35,.13,.42,.1,color,'#f2af80')}
+ else if(i===9){poly(rect(x,y,.34,.21),'#85bd6e','#f9ffbe');poly(rect(x,y,.012,.2),'#fff')}
+ else{block(x,y,.29,.21,0,Ht,color,'#a9c9bd');block(x,y,.32,.24,Ht,.06,color,'#81a798');if(Ht>.5)block(x-.08,y,.14,.1,Ht+.06,.09,'#6b9c9e','#517374')}
+ }
+ let occupied=[];
+ for(let i of [...new Set([from,to,...names.keys()])]){
+ let [a,b]=P(...sites[i],0);b+=9;let important=i===from||i===to;if(opening)continue;
+ g.font='600 '+(W<500?10:12)+'px system-ui';let label=names[i],w=g.measureText(label).width+14;
+ if(!important&&(opening||a<w/2||a>W-w/2||occupied.some(([x,y,d])=>Math.abs(x-a)<(w+d)/2+2&&Math.abs(y-b)<21)))continue;
+ occupied.push([a,b,w]);g.fillStyle=i===from?'#cefb93':i===to?'#ffab82':'#0a3436e0';g.beginPath();g.roundRect(a-w/2,b-10,w,19,6);g.fill();g.textAlign='center';g.fillStyle=important?'#103530':'white';g.fillText(label,a,b+4)
+ }
+ if(opening){
+ g.fillStyle='rgba(4,24,30,'+Math.max(0,.72-sec*.11)+')';g.fillRect(0,0,W,H);
+ g.globalAlpha=Math.max(0,Math.min(1,sec*2,(7-sec)*1.7));g.fillStyle='#c7fb95';g.font='bold '+Math.min(13,W/28)+'px monospace';g.fillText('CASPAM   /   BS ARTIFICIAL INTELLIGENCE',W/2,H*.36);
+ g.fillStyle='#fff';g.font='bold '+Math.min(66,W/9)+'px system-ui';g.fillText('NeuroVerse AI',W/2,H*.54);
+ g.font='500 '+Math.min(18,W/24)+'px system-ui';g.fillText(sec<3.5?'One campus. Four algorithms.':'Which route gets there first?',W/2,H*.65);g.globalAlpha=1
+ }
+ }
+ function freeze(){run=false;opening=false;cancelAnimationFrame(cinema);get('orbitC').textContent='Orbit';draw()}
+ function resetCam(){angle=baseAngle;pitch=.84;zoom=1;get('zoomC').value=100;freeze()}
+ function animate(t){
+ if(!run||!panel.open)return;
+ if(!start)start=t;let s=(t-start)/1000;
+ if(opening){if(s>=7.5){resetCam();return}let k=(1-s/7.5)**2;angle=baseAngle-1.2*k;pitch=.84-.42*k;zoom=1+1.05*k}
+ else angle+=(t-(prev||t))*.00021;
+ prev=t;draw(s);cinema=requestAnimationFrame(animate)
+ }
+ function play(){start=prev=0;run=true;get('orbitC').textContent=opening?'Skip intro':'Pause';cinema=requestAnimationFrame(animate)}
+ get('orbitC').onclick=()=>opening?resetCam():run?freeze():play();get('resetC').onclick=resetCam;
+ get('zoomC').oninput=e=>{zoom=+e.target.value/100;freeze()};
+ get('enterC').onclick=()=>{panel.close();NV.open(5)};
+ c.onpointerdown=e=>{freeze();c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,pitch]};
+ c.onpointermove=e=>{if(!drag)return;angle=drag[2]+(e.clientX-drag[0])*.009;pitch=Math.max(.35,Math.min(1.37,drag[3]+(e.clientY-drag[1])*.007));draw()};
+ c.onpointerup=c.onpointercancel=()=>drag=null;
+ c.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();angle+=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0;pitch=Math.min(1.37,Math.max(.35,pitch+(e.key==='ArrowUp'?.08:e.key==='ArrowDown'?-.08:0)));freeze()};
+ let obs=new ResizeObserver(()=>{if(!run)draw()});obs.observe(c);panel.addEventListener('close',()=>obs.disconnect(),{once:true});
+ if(opening)play();else freeze()
+}
+
+return {city,show}})();</script></body></html>
