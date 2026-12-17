@@ -386,10 +386,58 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 #mapLab .lessonLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 #mapLab .lessonLinks button{font-size:13px}
 #mapLab .lessonLinks[hidden]{display:none}
+#advanced{margin:28px 0}
+.advCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:10px}
+.advCards button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;background:#113835;color:white;padding:18px;border-radius:16px;white-space:normal;line-height:1.35;gap:9px}
+.advCards button:hover{background:#19534c}
+.advCards small{color:#bafa87;font:600 11px monospace;letter-spacing:1px}
+.advCards b{font-size:18px}
+.advCards span{font-size:13px;color:#d5e8e2;font-weight:400}
+#plusBox:has(#work4){width:min(1030px,96vw)}
+#plusPage .menu4{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+#plusPage .menu4 button{flex:1 1 auto;font-size:13px;padding:9px}
+.menu4 button[aria-pressed=true]{background:#163e39;color:white}
+#work4{font-size:15px;line-height:1.52;overflow-wrap:anywhere}
+#work4 p{margin:10px 0}
+#work4 label{display:block;font-weight:600;font-size:13px;margin:0}
+#work4 :is(textarea,input,select){width:100%;box-sizing:border-box;background:white;color:#133835;border:1px solid #b9ccc5;border-radius:9px;padding:9px;margin:4px 0;font:15px system-ui;min-width:0}
+#work4 textarea{font:14px/1.5 monospace;resize:vertical}
+.cols4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.cols4>*,.fields4>*{min-width:0}
+.fields4{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;align-items:end;margin:12px 0}
+#work4 .note4{padding:12px 15px;border-radius:11px;background:#eef5ee;margin:12px 0}
+#work4 .bad4{background:#ffeadc;color:#833e1a}
+.scroll4{max-height:310px;overflow:auto;border:1px solid #deebe5;border-radius:11px;margin:12px 0}
+#work4 table{width:100%;border-collapse:collapse;margin:0;text-align:left;font-size:14px;white-space:nowrap}
+#work4 :is(th,td){padding:9px 10px;text-align:left;color:#153a34;border-bottom:1px solid #dae8df}
+#work4 th{background:#e4f1ea;position:sticky;top:0;z-index:1}
+#work4 tr.fail4 td{background:#ffe3cf}
+#work4 tr.good4 td{background:#e9f9d1}
+#work4 button{line-height:1.4}
+#work4 .bar4{display:block;background:#e6f0ee;border-radius:6px;height:6px;margin:3px 0}
+.bar4 i{display:block;background:#16786a;border-radius:6px;height:100%}
+.grid4{display:grid;grid-template-columns:repeat(6,1fr);background:radial-gradient(at 80% 10%,#224e55,#0b252e);gap:6px;padding:12px;border-radius:18px}
+#work4 .grid4 button{padding:0;color:#c9e9cf;background:none;border:none;opacity:1;min-width:0}
+#work4 .grid4 button:hover:enabled{background:#ffffff17}
+.grid4 span{display:grid;place-items:center;border-radius:50%;margin:5px 0;background:#08232b;aspect-ratio:1;box-shadow:inset 0 2px 4px #010a12aa,0 1px 0 #8bc9b933}
+.grid4 .star4,.grid4 .moon4{color:#10343d;font-size:clamp(16px,2vw,24px)}
+.grid4 .star4{background:#ffd278}
+.grid4 .moon4{background:#70dedb}
+.grid4 .last4{outline:2px solid white;outline-offset:1px;animation:fall4 .32s ease-out}
+@keyframes fall4{from{transform:translateY(-36px);opacity:.2}}
+#work4 svg{width:100%;height:auto;display:block}
+#work4 .tree4{background:#f1f6f2;border-radius:15px;padding:8px}
+#work4 .plots4{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plots4 canvas{width:100%;height:auto;border-radius:10px;display:block}
+#work4 .plots4 h4{margin:8px 0}
+#work4 .studyFoot{margin:9px 0}
+@media(max-width:660px){.cols4{grid-template-columns:1fr;gap:10px}#work4 .plots4{grid-template-columns:1fr}.plots4 canvas{max-width:305px;margin:auto}#plusPage .menu4 button{font-size:12px;padding:7px}.advCards{grid-template-columns:1fr 1fr}.advCards button{padding:13px}.advCards b{font-size:16px}#work4 .fields4{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.grid4 .last4{animation:none}}
+.grid4 .win4{outline:3px solid #d2ff77;box-shadow:0 0 14px #c0ff70}
 </style></head><body><header class="mainbar"><button class="logo" onclick="window.scrollTo(0,0)"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#133635"/><path d="M7 24L17 9L28 23L13 18L17 9" fill="none" stroke="#c4fc87" stroke-width="2"/><g fill="#eefbdc"><circle cx="7" cy="24" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="28" cy="23" r="3"/></g></svg>NeuroVerse AI</button><div class="links"><button onclick="jump('nv')">Competition</button><button onclick="jump('hub')">Experiments</button><button onclick="go(0)">Course</button><button onclick="jump('review')">Viva & tests</button><button class="dark" onclick="tourAI(0)">▷ Present</button></div></header><main>
 <section class="hero"><div><div class="eyebrow">CASPAM &nbsp; / &nbsp; BS Artificial Intelligence</div><h1>Can you<br><em>outsmart A*?</em></h1><p>Race across a simulated BZU campus. Pick your route, challenge a search algorithm and see exactly why it chose a different road.</p><button class="lime" onclick="NV.open(1)">Play Human vs AI &nbsp; ↗</button> <button class="glass" onclick="go(0)">All 9 modules</button> <button class="glass" onclick="Plus.city(true)">▷ Watch intro</button></div><div class="brain"><canvas id="hero" aria-label="Illustrative layered neural network"></canvas><div class="fig">FIG 01 &nbsp; / &nbsp; SIGNAL FLOW <button class="glass" id="freeze">Pause</button></div></div></section>
 <nav class="extraNav" aria-label="Competition shortcuts">
-<button class="raceLink" onclick="NV.open(5)">⚑ &nbsp; Race algorithms</button><button onclick="Plus.city(false)">3D campus</button><button onclick="Plus.show(0)">Proofs</button><button onclick="Plus.show(1)">Worked examples</button><button onclick="Plus.show(2)">Viva practice</button><button onclick="Plus.show(3)">My progress</button>
+<button class="raceLink" onclick="NV.open(5)">⚑ &nbsp; Race algorithms</button><button onclick="Plus.advanced(0)" class="raceLink">Advanced labs ↗</button><button onclick="Plus.city(false)">3D campus</button><button onclick="Plus.show(0)">Proofs</button><button onclick="Plus.show(1)">Worked examples</button><button onclick="Plus.show(2)">Viva practice</button><button onclick="Plus.show(3)">My progress</button>
 </nav>
 <dialog id="plusBox" aria-labelledby="plusTitle">
 <div class="plusTop"><div><small>NEUROVERSE &nbsp; / &nbsp; BS ARTIFICIAL INTELLIGENCE</small><h2 id="plusTitle"></h2></div><button id="plusClose" aria-label="Close panel">✕</button></div>
@@ -439,7 +487,7 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 <div class="lineup" id="failTabs"></div><div id="failBody"></div>
 </article>
 </section>
-<section id="hub"><div class="row"><h2>Experiment bench</h2><button onclick="summaryAI()">↓ Download results</button></div>
+<section id="advanced"><h2>Advanced labs</h2><div class="advCards"></div></section><section id="hub"><div class="row"><h2>Experiment bench</h2><button onclick="summaryAI()">↓ Download results</button></div>
 <nav class="switches" id="switches"><button onclick="showAI(0)">01 &nbsp; Campus courier</button><button onclick="showAI(1)">02 &nbsp; Inbox classifier</button><button onclick="showAI(2)">03 &nbsp; Rule engine</button><button onclick="showAI(3)">04 &nbsp; Neural XOR</button><button onclick="showAI(4)">05 &nbsp; 3D studios</button></nav>
 <article id="courier" class="panel feature">
 <div class="split"><div><div class="row"><h3>Library → AI lab</h3><small>Synthetic campus</small></div><div id="city"></div>
@@ -477,7 +525,7 @@ const M=[null,
 const short=['','AI & knowledge systems','Reasoning & representation','Uninformed search','Heuristics & local search','Game playing','Classical AI','Learning & ANN','Natural language processing','Applications & trends'];
 let current=0, timer=null, completed=new Set(), mode='2D', angle=.7, canvas,ctx,W,H, render=()=>{}, refresh=()=>{};try{completed=new Set(JSON.parse(localStorage.getItem('ai-lab-complete')||'[]'))}catch(e){}
 function stop(){clearInterval(timer);timer=null}function progress(){ $('progressText').textContent=completed.size+' / 9 modules marked complete';$('progressBar').style.width=100*completed.size/9+'%'}
-function go(i){stop();current=i;mode='2D';angle=.7;document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('active',j===i));if(i===0){overview();return}const m=M[i];$('content').innerHTML=`<section class="panel"><span class="tag">Module ${String(i).padStart(2,'0')}</span><span class="tag">CLO 2 · CLO 3</span><h2>${m[0]}</h2><p class="muted">${m[1]}</p><div class="intro">${['What','How','Where & when','What if?'].map((x,j)=>`<article><b>${x}</b>${m[j+2]}</article>`).join('')}</div></section><section class="panel"><div class="labhead"><div><span class="tag">Interactive laboratory</span><h3>${m[6]}</h3></div><div class="buttons" style="margin:0"><button id="v2" onclick="view('2D')">2D</button><button id="v3" onclick="view('3D')">3D</button><button onclick="spin()">Rotate</button><button onclick="stop()">Pause</button></div></div><div id="tabs" class="labtabs"></div><div class="workbench"><div class="stage"><canvas id="scene" class="canvas" aria-label="Interactive algorithm visualization"></canvas><div class="legend" id="legend"></div><div id="extra"></div><div id="actions" class="buttons"></div><div class="readout" id="out" role="status"></div></div><div class="controls" id="controls"></div></div><div class="exercise"><b>Student investigation</b><p>${m[5]} Record the parameters, observed result, explanation and limitations. Reproduce the experiment in Python.</p></div></section><section class="panel"><h3>Python practical strand</h3><p class="muted">Run this starting example in a local Python interpreter; extend it to reproduce the full browser experiment. The browser uses JavaScript, not an embedded Python runtime.</p><pre class="python">${esc(m[7])}</pre><button onclick="copyCode()">Copy Python example</button></section><section class="panel quiz"><h3>Check your understanding</h3><p>${m[8]}</p>${m[9].map((a,j)=>`<label><input type="radio" name="q" value="${j}"> ${esc(a)}</label>`).join('')}<button onclick="checkQuiz()">Check answer</button><output id="quizResult"></output><div class="buttons"><button onclick="mark()" class="primary">${completed.has(i)?'✓ Completed · undo':'Mark module complete'}</button>${i<9?`<button onclick="go(${i+1})">Next module →</button>`:''}</div></section>`;canvas=$('scene');ctx=canvas.getContext('2d');canvas.addEventListener('pointerdown',e=>{if(mode==='3D'){canvas.setPointerCapture(e.pointerId);canvas.dataset.drag=e.clientX}});canvas.addEventListener('pointermove',e=>{if(canvas.dataset.drag!==undefined){angle+=(e.clientX-Number(canvas.dataset.drag))*.012;canvas.dataset.drag=e.clientX;render()}});canvas.addEventListener('pointerup',()=>delete canvas.dataset.drag);canvas.addEventListener('pointercancel',()=>delete canvas.dataset.drag);[null,kbs,reason,()=>search(false),()=>search(true),game,classics,learn,nlp,workflow][i]();view('2D');if(window.innerWidth<760) $('content').scrollIntoView({block:'start'});}
+function go(i){stop();current=i;mode='2D';angle=.7;document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('active',j===i));if(i===0){overview();return}const m=M[i];$('content').innerHTML=`<section class="panel"><span class="tag">Module ${String(i).padStart(2,'0')}</span><span class="tag">CLO 2 · CLO 3</span><h2>${m[0]}</h2><p class="muted">${m[1]}</p>${Plus.course(i)}<div class="intro">${['What','How','Where & when','What if?'].map((x,j)=>`<article><b>${x}</b>${m[j+2]}</article>`).join('')}</div></section><section class="panel"><div class="labhead"><div><span class="tag">Interactive laboratory</span><h3>${m[6]}</h3></div><div class="buttons" style="margin:0"><button id="v2" onclick="view('2D')">2D</button><button id="v3" onclick="view('3D')">3D</button><button onclick="spin()">Rotate</button><button onclick="stop()">Pause</button></div></div><div id="tabs" class="labtabs"></div><div class="workbench"><div class="stage"><canvas id="scene" class="canvas" aria-label="Interactive algorithm visualization"></canvas><div class="legend" id="legend"></div><div id="extra"></div><div id="actions" class="buttons"></div><div class="readout" id="out" role="status"></div></div><div class="controls" id="controls"></div></div><div class="exercise"><b>Student investigation</b><p>${m[5]} Record the parameters, observed result, explanation and limitations. Reproduce the experiment in Python.</p></div></section><section class="panel"><h3>Python practical strand</h3><p class="muted">Run this starting example in a local Python interpreter; extend it to reproduce the full browser experiment. The browser uses JavaScript, not an embedded Python runtime.</p><pre class="python">${esc(m[7])}</pre><button onclick="copyCode()">Copy Python example</button></section><section class="panel quiz"><h3>Check your understanding</h3><p>${m[8]}</p>${m[9].map((a,j)=>`<label><input type="radio" name="q" value="${j}"> ${esc(a)}</label>`).join('')}<button onclick="checkQuiz()">Check answer</button><output id="quizResult"></output><div class="buttons"><button onclick="mark()" class="primary">${completed.has(i)?'✓ Completed · undo':'Mark module complete'}</button>${i<9?`<button onclick="go(${i+1})">Next module →</button>`:''}</div></section>`;canvas=$('scene');ctx=canvas.getContext('2d');canvas.addEventListener('pointerdown',e=>{if(mode==='3D'){canvas.setPointerCapture(e.pointerId);canvas.dataset.drag=e.clientX}});canvas.addEventListener('pointermove',e=>{if(canvas.dataset.drag!==undefined){angle+=(e.clientX-Number(canvas.dataset.drag))*.012;canvas.dataset.drag=e.clientX;render()}});canvas.addEventListener('pointerup',()=>delete canvas.dataset.drag);canvas.addEventListener('pointercancel',()=>delete canvas.dataset.drag);[null,kbs,reason,()=>search(false),()=>search(true),game,classics,learn,nlp,workflow][i]();view('2D');if(window.innerWidth<760) $('content').scrollIntoView({block:'start'});}
 function overview(){ $('content').innerHTML=`<section class="panel"><span class="tag">Course overview</span><h2>Learn AI by experimentation</h2><p>3 (2-3) credit hours · Prerequisite: Object Oriented Programming · Practical language: Python.</p><p><b>CLO-1</b> Understand fundamental Python constructs (C2). <b>CLO-2</b> Understand key AI concepts (C2). <b>CLO-3</b> Implement AI techniques and case studies (C3).</p><p class="muted">Explore each module, change an assumption and record two scenarios in the experiment journal.</p></section><section class="cards">${M.slice(1).map((m,j)=>`<article class="card"><span class="tag">Module ${j+1} ${completed.has(j+1)?'· Done':''}</span><h3>${m[0]}</h3><p>${m[1]}</p><button onclick="go(${j+1})">Open module →</button></article>`).join('')}</section><section class="panel" style="margin-top:16px"><h3>Ten practical laboratory themes</h3><div class="tablewrap"><table><tr><th>Lab</th><th>Theme / activity</th><th>Module</th></tr>${['Python readiness|Variables, control flow, functions and collections|1','Knowledge and representation|Facts, rules, states and relationships|2','Uninformed search|Trace graph search|3','Informed and heuristic search|Compare guided algorithms|4','Local search|Optimize a candidate solution|4','Game playing|Implement minimax|5','Alpha-beta pruning|Compare explored nodes|5','Classical AI case study|Reconstruct a symbolic or pattern-matching system|6','Learning and ANN|Fit a neuron on examples|7','NLP and recent AI|Text processing and decision support|8–9'].map((s,j)=>{let a=s.split('|');return `<tr><td>${j+1}</td><td><b>${a[0]}</b><br>${a[1]}</td><td>${a[2]}</td></tr>`}).join('')}</table></div><h3 style="margin-top:20px">Python readiness exercise</h3><pre class="python">${esc('def classify(value, threshold=10):\n    return "high" if value >= threshold else "low"\nvalues = [4, 12, 7, 20]\nfor value in values:\n    print(value, classify(value))')}</pre><h3>Mini-project</h3><p>Formulate a real problem, specify data and state/knowledge representation, implement an AI algorithm in Python, compare at least two scenarios, document limitations and present a working artifact.</p><details><summary>Reference materials from the course file</summary><p>Russell & Norvig, Artificial Intelligence: A Modern Approach (3rd ed.); Norvig, Paradigms of Artificial Intelligence Programming; Luger & Stubblefield, AI Algorithms, Data Structures, and Idioms in Prolog, Lisp, and Java; Severance, Python for Everybody; Miller, Ranum & Anderson, Python Programming in Context; Joshi, Artificial Intelligence with Python.</p></details></section>`;}
 function mark(){if(completed.has(current))completed.delete(current);else completed.add(current);try{localStorage.setItem('ai-lab-complete',JSON.stringify([...completed]))}catch(e){}progress();go(current)}function checkQuiz(){let v=document.querySelector('input[name=q]:checked');$('quizResult').textContent=!v?'Choose an answer first.':+v.value===M[current][10]?'Correct. Explain why in your own words.':'Not quite. Revisit the concept and try again.'}function copyCode(){const a=document.createElement('textarea');a.value=M[current][7];document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 function controls(html){$('controls').innerHTML=html}function range(id,label,min,max,val,step=1){return `<label>${label}: <span id="${id}v">${val}</span><input id="${id}" type="range" min="${min}" max="${max}" value="${val}" step="${step}"></label>`}function select(id,label,opts){return `<label>${label}<select id="${id}">${opts.map(x=>`<option>${x}</option>`).join('')}</select></label>`}function chk(id,label,checked=true){return `<label><input id="${id}" type="checkbox" ${checked?'checked':''}> ${label}</label>`}function val(id){return +$(id).value}function bind(fn){$('controls').querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{if($(e.id+'v'))$(e.id+'v').textContent=e.value;fn()}))}function actions(a){$('actions').innerHTML='';a.forEach(([label,fn])=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(label==='Play'||label==='Run'||label==='Train')b.className='primary';$('actions').append(b)})}function out(s){$('out').innerHTML=s}function legend(s){$('legend').textContent=s}function animate(fn,ms=350){stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=Math.max(ms,500);timer=setInterval(()=>{if(fn()===false)stop()},ms)}function spin(){if(mode!=='3D')view('3D');stop();animate(()=>{angle+=.045;render()},40)}function view(v){mode=v; if($('v2')){$('v2').classList.toggle('primary',v==='2D');$('v3').classList.toggle('primary',v==='3D')}render()}function begin(){if(!canvas)return;let d=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);{let gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#fbfdff');gr.addColorStop(1,'#eaf2f8');ctx.fillStyle=gr}ctx.fillRect(0,0,W,H)}function line(a,b,c='#a7bbc9',w=1.5){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}function text(t,x,y,c='#24425a',size=12,align='center'){ctx.font=`${size}px system-ui`;ctx.fillStyle=c;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y)}function dot(p,r,c,stroke='#fff'){IJX.ball(ctx,p[0],p[1],r,c,stroke,1.5)}function proj(x,y,z=0){const sc=Math.min(W/9,H/7), ca=Math.cos(angle),sa=Math.sin(angle);return [W/2+sc*(x*ca-y*sa),H*.58+sc*((x*sa+y*ca)*.48-z*.86)]}function net(nodes,edges,active=[]){begin();let p=nodes.map(n=>mode==='3D'?proj(n[0],n[1],n[2]||0):[W/2+n[0]*W/8,H/2+n[1]*H/6]);edges.forEach(([a,b])=>line(p[a],p[b],active.includes(a)&&active.includes(b)?'#078b7e':'#a7bbc9',2));nodes.forEach((n,i)=>{dot(p[i],Math.min(20,W/28),active.includes(i)?'#087c75':'#7895ae');text(n[3],p[i][0],p[i][1]-29,'#24425a',Math.max(10,Math.min(12,W/34)))})}
@@ -890,7 +938,7 @@ function checksAI(){
  for(let mask=0;mask<32;mask++)for(let goal of ['Busy','Blocked','Detour']){
  let a=chainAI(factNames.filter((_,i)=>mask&(1<<i)),goal);let busy=(mask&3)===3,blocked=busy||(mask&12)===12;check(a.f===a.b&&a.b===(goal==='Busy'?busy:goal==='Blocked'?blocked:blocked&&!!(mask&16)),'Rule '+mask)}
  let model=fitMail('mail blue\nspam red');check(Math.abs(model('red').p-2/3)<1e-9,'Posterior');check(model('unseen').p===.5,'Prior');check(model('blue red').p===.5,'Symmetry');
- let extended=NV.verify(); $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include race route costs and all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
+ let advancedCount=Plus.verifyPlus(),extended=NV.verify()+advancedCount; $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include logic, scheduling, games, classification, benchmarks, race route costs and all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
  }catch(e){$('checksAI').textContent='Failed after '+n+' checks · '+e.message}
 }
 let slideAI=0;
@@ -1326,7 +1374,7 @@ function init(){
  el('failTabs').onclick=e=>{if(e.target.dataset.fail)failView(+e.target.dataset.fail)};
  bindMap();bindNet();open(0,false)
 }
-init();return {campus:()=>({names,edges,results,from:from(),to:to(),choice,tab}),open,pause,save,verify,defaults,tilt(){slant=!slant;el('tiltNV').textContent=slant?'Plan view':'3D view';drawMap()},trace(){choice=0;open(2)},fault(){fault=0;open(4)}}
+init();return {trial:(e,s,t,b,k)=>plan(e,s,t,b,k),campus:()=>({names,edges,results,from:from(),to:to(),choice,tab,unit:base()}),open,pause,save,verify,defaults,tilt(){slant=!slant;el('tiltNV').textContent=slant?'Plan view':'3D view';drawMap()},trace(){choice=0;open(2)},fault(){fault=0;open(4)}}
 })();
 
 resetCity();restoreMail();reasonAI();
@@ -1342,7 +1390,7 @@ let autoplay=0,cinema=0,session=null,localOK=true;
 let state={name:'',trials:[],read:[]};
 try{let raw=JSON.parse(localStorage.getItem('nv-student-v3'));if(raw&&Array.isArray(raw.trials)&&Array.isArray(raw.read))state=raw}catch{localOK=false}
 function persist(){try{localStorage.setItem('nv-student-v3',JSON.stringify(state))}catch{localOK=false}}
-function cleanup(){clearInterval(autoplay);autoplay=0;cancelAnimationFrame(cinema);cinema=0}
+function cleanup(){clearInterval(autoplay);clearInterval(replay4);autoplay=0;cancelAnimationFrame(cinema);cinema=0}
 panel.onclose=cleanup;get('plusClose').onclick=()=>panel.close();
 function box(title){
  cleanup();NV.pause();pauseAI();stop();get('plusTitle').textContent=title;page.innerHTML='';
@@ -1556,4 +1604,320 @@ function city(intro){
  if(opening)play();else freeze()
 }
 
-return {city,show}})();</script></body></html>
+let replay4=0;
+const labNames=['Timetable solver','Benchmarks','Orbit Four','Logic solver','ML comparison'];
+const descriptions=['Assign exam slots without clashes.','Compare four searches on the same trials.','Challenge Minimax and inspect its choices.','Build truth tables and test entailment.','Train three classifiers on the same data.'];
+document.querySelector('.advCards').innerHTML=labNames.map((n,i)=>`<button onclick="Plus.advanced(${i})"><small>0${i+1} &nbsp; ↗</small><b>${n}</b><span>${descriptions[i]}</span></button>`).join('');
+function course(i){return [[0],[3],[3],[1],[1],[2],[3],[4],[4],[0]][i].map(k=>'<button onclick="Plus.advanced('+k+')">'+labNames[k]+' ↗</button>').join('')}
+function advanced(i){
+ box(labNames[i]);
+ page.innerHTML='<nav class="menu4" aria-label="Advanced labs">'+labNames.map((n,j)=>'<button aria-pressed="'+(i===j)+'" onclick="Plus.advanced('+j+')">'+n+'</button>').join('')+'</nav><div id="work4"></div>';
+ [schedule4,bench4,game4,logic4,ml4][i](get('work4'))
+}
+const safe4=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const note4=(s,bad=false)=>'<div class="note4 '+(bad?'bad4':'')+'">'+s+'</div>';
+const tab4=(titles,rows,classes=[])=>'<div class="scroll4"><table><thead><tr>'+titles.map(t=>'<th>'+safe4(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(classes[i]||'')+'">'+r.map(x=>'<td>'+safe4(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function rng4(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+const choose4=(id,label,items,d=0)=>'<label>'+label+'<select id="'+id+'">'+items.map((x,i)=>'<option '+(i===d?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+const field4=(id,label,min,max,v)=>'<label>'+label+'<input id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="1" value="'+v+'"></label>';
+function number4(id){const a=get(id);if(!a.value||!a.checkValidity())throw Error('Use an integer between '+a.min+' and '+a.max+' for '+a.labels[0].textContent+'.');return +a.value}
+function solver4(lines,k){
+ let entries=lines.trim().split(/\n/).filter(x=>x.trim()).map(s=>s.split(',').map(t=>t.trim()));
+ if(!entries.length||entries.length>12||entries.some(r=>r.length<2||r.some(s=>!s)))throw Error('Enter 1–12 rows, each with a course and at least one group or instructor.');
+ let courses=entries.map(r=>r.shift()),tags=entries.map(r=>new Set(r.map(s=>s.toLowerCase())));
+ if(new Set(courses.map(s=>s.toLowerCase())).size!==courses.length)throw Error('Give each course a unique name.');
+ let adj=tags.map((t,i)=>tags.flatMap((u,j)=>j!==i&&[...u].some(x=>t.has(x))?[j]:[]));
+ let assignment=courses.map(()=>0),log=[],steps=0;
+ function search(used){
+ let options=null,u=-1;
+ for(let i=0;i<courses.length;i++)if(!assignment[i]){
+ let domain=Array.from({length:k},(_,j)=>j+1).filter(c=>!adj[i].some(j=>assignment[j]===c));
+ if(!options||domain.length<options.length||domain.length===options.length&&adj[i].length>adj[u].length){options=domain;u=i}
+ }
+ if(u<0)return true;
+ if(!options.length&&log.length<100)log.push(courses[u]+' has no available slot.');
+ for(let c of options){
+ if(c>used+1)break;
+ steps++;assignment[u]=c;
+ if(log.length<100)log.push(courses[u]+' → slot '+c);
+ if(search(Math.max(c,used)))return true;
+ assignment[u]=0;if(log.length<100)log.push('Undo '+courses[u]+' in slot '+c+'.')
+ }
+ return false
+ }
+ let ok=search(0);return {ok,courses,adj,assignment,log,steps}
+}
+function schedule4(root){
+ root.innerHTML=`<p>Schedule exams as a graph coloring problem. Courses sharing a student group or teacher cannot use the same slot. Rooms are assumed available.</p><div class="cols4"><div><label>Course, group, instructor or other shared tags<textarea id="list4" rows="7" maxlength="1400">AI, A, Khan
+Calculus, A, Ali
+Networks, B, Ali
+Databases, B, Khan
+English, A, B, Noor</textarea></label><small>One course per line. Tags are case-insensitive. A shared tag creates a conflict.</small><div class="fields4">${field4('slots4','Available slots',1,12,3)}<button class="ink" id="solve4">Solve timetable</button></div><button id="tight4">Try two slots</button></div><div id="result4" aria-live="polite"></div></div><details><summary>Why the solver works</summary><p>Each course is a variable with a domain of available slots. Each conflict requires different values. We pick the course with the fewest legal slots and try each feasible assignment, undoing failed branches. Unused slots are interchangeable, so trying just the first unused slot loses no distinct schedule up to renaming. Every step assigns one more course or backtracks in a finite tree. Exhausting the tree proves infeasibility under these constraints.</p></details>`;
+ function run(){let out=get('result4');try{
+ let {ok,courses,adj,assignment,log,steps}=solver4(get('list4').value,number4('slots4'));
+ out.innerHTML=note4('<b>'+(ok?'Feasible timetable':'No feasible timetable')+'</b><br>'+adj.reduce((s,r)=>s+r.length,0)/2+' conflicts · '+steps+' assignments tried',!ok)+tab4(['Course','Slot','Conflicts with'],courses.map((n,i)=>[n,assignment[i]||'—',adj[i].map(j=>courses[j]).join(', ')||'None']))+'<details><summary>Backtracking trace · first 100 events</summary><ol>'+log.map(s=>'<li>'+safe4(s)+'</li>').join('')+'</ol></details>'
+ }catch(e){out.innerHTML=note4(safe4(e.message),true)}}
+ root.oninput=()=>get('result4').textContent='Solve again to apply your changes.';get('solve4').onclick=run;get('tight4').onclick=()=>{get('slots4').value=2;run()};run()
+}
+function parse4(input,vars){
+ let seq=input.replaceAll('↔','<->').replaceAll('→','->').replaceAll('∧','&').replaceAll('∨','|').replaceAll('¬','!').match(/<->|->|[A-Za-z][A-Za-z0-9_]*|[^\s]/gu)||[],at=0;
+ if(seq.length>150)throw Error('Limit each sentence to 150 tokens.');
+ function parse(min){
+ let token=seq[at++],left;
+ if(token==='!'||token==='~'){let a=parse(5);left=m=>!a(m)}
+ else if(token==='('){left=parse(1);if(seq[at++]!==')')throw Error('Missing closing parenthesis.')}
+ else if(token&&/^[A-Za-z]/.test(token)){vars.add(token);left=m=>m[token]}
+ else throw Error('Expected a variable, negation or opening parenthesis.');
+ while(at<seq.length){
+ let op=seq[at],p=['','<->','->','|','&'].indexOf(op);
+ if(p<min)break;at++;let a=left,b=parse(op==='->'?p:p+1);
+ left=m=>op==='&'?a(m)&&b(m):op==='|'?a(m)||b(m):op==='->'?!a(m)||b(m):a(m)===b(m)
+ }
+ return left
+ }
+ let fn=parse(1);if(at!==seq.length)throw Error('Unexpected token '+seq[at]);return fn
+}
+function models4(base,query){
+ let vars=new Set(),parts=base.split(';').map(x=>x.trim()).filter(Boolean);
+ if(parts.length>8)throw Error('Use at most eight premises.');
+ let f=parts.map(p=>parse4(p,vars)),q=parse4(query,vars),keys=[...vars].sort();
+ if(keys.length>8)throw Error('Use at most eight different variables.');
+ let rows=[],classes=[],count=0,bad=0,yes=0,witness='';
+ for(let mask=(1<<keys.length)-1;mask>=0;mask--){
+ let m=Object.create(null);keys.forEach((n,i)=>m[n]=!!(mask&(1<<(keys.length-i-1))));
+ let a=f.map(g=>g(m)),kb=a.every(Boolean),v=q(m);if(kb)count++;if(v)yes++;
+ if(kb&&!v){bad++;if(!witness)witness=keys.map(n=>n+' = '+(m[n]?'T':'F')).join(', ')}
+ rows.push([...keys.map(n=>m[n]),...a,kb,v].map(b=>b?'T':'F'));classes.push(kb?(v?'good4':'fail4'):'')
+ }
+ return {keys,parts,rows,classes,count,bad,yes,witness}
+}
+function logic4(root){
+ root.innerHTML=`<p>Does every assignment that makes the premises true also make the query true? Leave the premises empty to classify a single sentence.</p><label>Premises separated by semicolons<input id="kb4" value="P -> Q; Q -> R; P" maxlength="700"></label><label>Query<input id="query4" value="R" maxlength="250"></label><small>Precedence from highest to lowest: ¬ (!) · ∧ (&amp;) · ∨ (|) · → (-&gt;) · ↔ (&lt;-&gt;). Implication groups to the right. Variable names are case-sensitive.</small><div class="studyFoot"><button id="infer4" class="ink">Evaluate</button><button id="chain4">Rule chain</button><button id="false4">False converse</button><button id="taut4">Tautology</button></div><div id="answer4" aria-live="polite"></div>`;
+ function run(){
+ let out=get('answer4');try{
+ let {keys,parts,rows,classes,count,bad,yes,witness}=models4(get('kb4').value,get('query4').value);
+ let result=!count?'Vacuously entailed. The premises are inconsistent, so no assignment satisfies them.':bad?'Not entailed. Counterexample: '+safe4(witness)+'.':'Entailed. No row has true premises and a false query.';
+ out.innerHTML=note4('<b>'+result+'</b><br>Query alone: '+(!yes?'contradiction':yes===rows.length?'tautology':'contingent')+' · '+rows.length+' assignments · '+count+' satisfy the premises · '+bad+' counterexamples.',bad||!count)+parts.map((v,i)=>'S'+(i+1)+' = '+safe4(v)).join(' &nbsp; · &nbsp; ')+tab4([...keys,...parts.map((_,i)=>'S'+(i+1)),'All premises','Query'],rows,classes)+'<small>Green rows support the query. Orange rows refute entailment. With n Boolean variables, the table enumerates all 2ⁿ assignments.</small>'
+ }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ }
+ root.oninput=()=>get('answer4').textContent='Evaluate to update the table.';get('infer4').onclick=run;
+ for(let [id,k,q] of [['chain4','P -> Q; Q -> R; P','R'],['false4','P -> Q; Q','P'],['taut4','','(P -> Q) <-> (~Q -> ~P)']])get(id).onclick=()=>{get('kb4').value=k;get('query4').value=q;run()};run()
+}
+const alg4=['A*','UCS','BFS','Greedy'];
+function trials4({edges,unit,names},n,seed,closure){
+ let rand=rng4(seed),rows=[],groups=alg4.map(()=>[]);
+ for(let j=1;j<=n;j++){
+ let s=Math.floor(rand()*12),t=(s+1+Math.floor(rand()*11))%12;
+ let e=edges.map(x=>({...x,closed:x.closed||rand()<closure,cost:x.cost+Math.floor(rand()*6)}));
+ let results=alg4.map((a,k)=>NV.trial(e,s,t,unit,k)),best=results[1].cost;
+ results.forEach(({path,cost,steps},i)=>{
+ let reached=!!path.length;
+ if(reached!==Number.isFinite(best))throw Error('Reachability disagreement in trial '+j);
+ if(reached)groups[i].push({cost,visits:steps.length,gap:cost-best,ratio:cost/best});
+ rows.push([j,names[s],names[t],alg4[i],reached?cost:'',steps.length,reached?best:'',reached?cost-best:'',path.map(v=>names[v]).join(' > '),e.map(x=>x.key+'='+(x.closed?'closed':x.cost)).join(' ')])
+ })
+ }
+ return {groups,rows}
+}
+function stats4(a){
+ let avg=a.reduce((s,x)=>s+x,0)/a.length;
+ return [avg,a.length>1?Math.sqrt(a.reduce((s,x)=>s+(x-avg)**2,0)/(a.length-1)):null]
+}
+function csv4(name,rows){
+ let url=URL.createObjectURL(new Blob([rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ let a=document.createElement('a');a.href=url;a.download='NeuroVerse-'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)
+}
+function bench4(root){
+ let map=NV.campus();
+ root.innerHTML=`<p>How much extra travel time does a faster search cost? All four algorithms face identical start and goal pairs, delays and closures in each trial.</p><div class="fields4">${choose4('runs4','Trials',[20,50,100,250],1)}${field4('seed4','Random seed',0,999999,105)}${field4('block4','Extra closure %',0,100,10)}<button class="ink" id="run4">Run benchmark</button></div><div id="results4" aria-live="polite"></div><details><summary>Method and interpretation</summary><p>The current campus map supplies baseline travel costs and existing closures. Each trial draws distinct endpoints, adds 0–5 minutes per edge and independently closes open roads at the chosen rate. Keep the same map, seed and settings to reproduce results.</p><p>UCS is the reference because all edge costs are positive. On solvable trials we report the arithmetic mean and sample standard deviation (divisor n − 1). A dash means too few observations. Visits count nodes taken from the frontier, including the goal. These measurements describe this sample and are distinct from wall-clock runtime.</p></details>`;
+ function run(){
+ let out=get('results4');
+ try{
+ let n=+get('runs4').value,seed=number4('seed4'),rate=number4('block4'),{groups,rows}=trials4(map,n,seed,rate/100),m=groups[0].length;
+ let fmt=a=>{let [mean,sd]=stats4(a);return mean.toFixed(2)+' ± '+(sd===null?'—':sd.toFixed(2))};
+ let data=groups.map((g,i)=>m?[alg4[i],fmt(g.map(v=>v.visits)),fmt(g.map(v=>v.cost)),(100*g.filter(v=>!v.gap).length/m).toFixed(1)+'%',stats4(g.map(v=>v.ratio))[0].toFixed(3)+'×']:[]);
+ let delta=groups[0].map((x,j)=>groups[1][j].visits-x.visits);
+ out.innerHTML=note4('<b>'+m+' of '+n+' trials had an open route.</b> '+(m?'Paired visit difference (UCS − A*) = '+fmt(delta)+'. Positive values favor A*.':'Reduce closures or reopen roads.'),!m)+(m?tab4(['Search','Visits ± SD','Minutes ± SD','Optimal','Mean cost / UCS'],data)+'<small>Average minutes on solvable trials</small>'+groups.map((a,i)=>{let avg=stats4(a.map(v=>v.cost))[0];return '<div>'+alg4[i]+' · '+avg.toFixed(2)+'<span class="bar4"><i style="width:'+100*avg/Math.max(...groups.map(g=>stats4(g.map(v=>v.cost))[0]))+'%"></i></span></div>'}).join(''):'')+'<div class="studyFoot"><button id="download4">Download '+rows.length+' rows · CSV</button></div>';
+ get('download4').onclick=()=>csv4('benchmark',[['seed','extra_closure_pct','trial','start','goal','algorithm','minutes','visits','UCS_minutes','extra_minutes','route','roads_zero_based'],...rows.map(r=>[seed,rate,...r])])
+ }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ }
+ root.oninput=()=>get('results4').textContent='Run again to update the results.';get('run4').onclick=run;run()
+}
+const lines4=[];
+for(let y=0;y<5;y++)for(let x=0;x<6;x++)for(let [a,b] of [[1,0],[0,1],[1,1],[1,-1]]){
+ if(x+3*a<6&&y+3*b>=0&&y+3*b<5)lines4.push([0,1,2,3].map(k=>(y+k*b)*6+x+k*a))
+}
+function winning4(b){for(let r of lines4)if(b[r[0]]&&r.every(i=>b[i]===b[r[0]]))return b[r[0]];return 0}
+function drop4(b,c){for(let i=24+c;i>=0;i-=6)if(!b[i])return i;return -1}
+function score4(b){
+ let s=0;
+ for(let row of lines4){let a=0,h=0;for(let i of row){if(b[i]===1)a++;if(b[i]===-1)h++}
+ if(!h)s+=[0,1,6,40,0][a];if(!a)s-=[0,1,6,40,0][h]}
+ return s
+}
+function minimax4(board,depth,pruning){
+ let b=board.slice(),visited=0,cuts=0;
+ function visit(d,side,alpha,beta){
+ visited++;let win=winning4(b);
+ if(win)return {v:win*(10000+d)};
+ if(!b.includes(0))return {v:0};
+ if(!d)return {v:score4(b)};
+ let v=-side*Infinity,col=-1,kids=[];
+ for(let c of [2,3,1,4,0,5]){
+ let pos=drop4(b,c);if(pos<0)continue;
+ b[pos]=side;
+ let keep=d>=depth-1,child=visit(d-1,-side,keep?-Infinity:alpha,keep?Infinity:beta);
+ b[pos]=0;
+ if(keep)kids.push({c,v:child.v,kids:child.kids});
+ if(side*child.v>side*v){v=child.v;col=c}
+ if(side===1)alpha=Math.max(alpha,v);else beta=Math.min(beta,v);
+ if(pruning&&!keep&&alpha>=beta){cuts++;break}
+ }
+ return {v,col,kids:d>=depth-1?kids:undefined}
+ }
+ return {...visit(depth,1,-Infinity,Infinity),visited,cuts}
+}
+function game4(root){
+ root.innerHTML=`<p>Drop a gold star into a column. Line up four horizontally, vertically or diagonally before the teal moons do. The AI maximizes the score and anticipates your lowest-scoring reply.</p><div class="cols4"><div><div class="grid4" id="board4" aria-label="Orbit Four"></div><div class="note4" id="turn4" role="status"></div><div class="fields4">${choose4('depth4','Search depth',[2,3,4,5],2)}<button id="resetGame4">New game</button></div><div class="studyFoot"><button id="undo4">Undo turn</button><button id="case4">Try a forced block</button></div></div><div><h3>Last AI decision</h3><div id="tree4"></div></div></div><details><summary>How to read the scores</summary><p>Terminal wins and losses are ±(10,000 + remaining depth). A full draw scores zero. At the depth limit an uncontested four-cell window scores 1, 6 or 40 for one, two or three moons. Stars subtract the same amounts. These estimates can miss threats beyond the horizon.</p><p>Minimax takes the smallest reply value for each AI move, then the largest of these values. Ties favor central columns. Each displayed branch starts with fresh bounds for exact scores. Deeper branches use alpha-beta pruning when α ≥ β. The lab also runs full Minimax for comparison.</p></details>`;
+ let b=Array(30).fill(0),history=[],tree=null,last=-1,selected=0;
+ function paint(){
+ let win=winning4(b),end=win||!b.includes(0),line=win?lines4.find(row=>row.every(i=>b[i]===win)):[];
+ get('turn4').textContent=win===1?'Moons win.':win===-1?'You win!':end?'Draw.':'Your turn · ★ Stars vs ☾ Moons';
+ get('board4').innerHTML=Array.from({length:6},(_,c)=>'<button aria-label="Drop in column '+(c+1)+'" '+(end||b[c]?'disabled':'')+'>'+ (c+1)+Array.from({length:5},(_,y)=>{let i=y*6+c;return '<span class="'+(b[i]===1?'moon4':b[i]?'star4':'')+(i===last?' last4':'')+(line.includes(i)?' win4':'')+'">'+(b[i]===1?'☾':b[i]?'★':'')+'</span>'}).join('')+'</button>').join('');
+ Array.from(get('board4').children).forEach((button,i)=>button.onclick=()=>play(i));get('undo4').disabled=!history.length;
+ if(!tree)get('tree4').innerHTML=note4('Play a move or try the forced block to see the AI compare its legal moves.');else display()
+ }
+ function display(){
+ let item=tree.kids[selected],moves=tree.kids,replies=item.kids||[],X=(j,n)=>240+(j-(n-1)/2)*77;
+ let path=(x,y,a,z,on)=>'<path d="M'+x+' '+y+' L'+a+' '+z+'" stroke="'+(on?'#12675b':'#b3cfc7')+'" stroke-width="'+(on?3:1.5)+'"/>';
+ let node=(x,y,label,v,on)=>'<g transform="translate('+x+' '+y+')"><rect x="-35" y="-24" width="70" height="48" rx="10" fill="'+(on?'#12423d':'#dbe9df')+'"/><text text-anchor="middle" fill="'+(on?'white':'#153833')+'" font-size="14"><tspan x="0" y="-4">'+label+'</tspan><tspan x="0" y="15" font-weight="700">'+v+'</tspan></text></g>';
+ let mx=X(selected,moves.length);
+ get('tree4').innerHTML='<div class="tree4"><svg viewBox="0 0 480 252" aria-label="AI move scores and possible human responses">'+moves.map((a,j)=>path(240,28,X(j,moves.length),120,j===selected)).join('')+replies.map((a,j)=>path(mx,120,X(j,replies.length),222,a.v===item.v)).join('')+node(240,28,'MAX',tree.v,true)+moves.map((a,j)=>node(X(j,moves.length),120,'AI '+(a.c+1),a.v,j===selected)).join('')+replies.map((a,j)=>node(X(j,replies.length),222,'You '+(a.c+1),a.v,a.v===item.v)).join('')+'</svg></div><div class="studyFoot"><button id="prev4">←</button><button class="ink" id="play4">'+(replay4?'Pause':'Replay tree')+'</button><button id="next4">→</button></div><div id="branch4">'+(replies.length?'Column '+(item.c+1)+' · worst reply = '+item.v:'Column '+(item.c+1)+' ends the game.')+'<br><b>AI chose column '+(tree.col+1)+' · score '+tree.v+'</b></div>'+note4('Depth '+tree.depth+' · Full search '+tree.full+' nodes · Pruned search '+tree.visited+' nodes · '+tree.cuts+' cutoffs.');
+ get('prev4').onclick=()=>step(-1);get('next4').onclick=()=>step(1);get('play4').onclick=()=>{if(replay4){halt();display()}else animate4()}
+ }
+ function halt(){clearInterval(replay4);replay4=0}
+ function step(n){halt();selected=(selected+n+tree.kids.length)%tree.kids.length;display()}
+ function animate4(){halt();selected=0;replay4=setInterval(()=>{if(++selected>=tree.kids.length){halt();selected=tree.kids.findIndex(a=>a.c===tree.col)}display()},950);display()}
+ function play(c){
+ let pos=drop4(b,c);if(pos<0||winning4(b))return;
+ halt();history.push({b:b.slice(),tree,last});b[pos]=-1;last=pos;
+ if(!winning4(b)&&b.includes(0)){
+ let d=+get('depth4').value,full=minimax4(b,d,false);
+ tree={...minimax4(b,d,true),full:full.visited,depth:d};
+ if(tree.v!==full.v||tree.col!==full.col)throw Error('Minimax scores differ');
+ last=drop4(b,tree.col);b[last]=1;selected=tree.kids.findIndex(a=>a.c===tree.col);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)animate4()
+ }
+ paint()
+ }
+ function reset(){halt();b.fill(0);tree=null;last=-1;history=[];selected=0;paint()}
+ get('undo4').onclick=()=>{halt();if(history.length){({b,tree,last}=history.pop());selected=tree?tree.kids.findIndex(a=>a.c===tree.col):0;paint()}};
+ get('resetGame4').onclick=reset;get('case4').onclick=()=>{reset();b[24]=b[25]=-1;b[29]=b[23]=1;play(2)};reset()
+}
+function data4(seed,kind,noise){
+ let rand=rng4(seed);
+ function sample(n){return Array.from({length:n},()=>{
+ let x=2*rand()-1,y=2*rand()-1,label=+(kind===0?x+.7*y>0:kind===1?(x>0)!==(y>0):x*x+y*y<.45);
+ return [x,y,rand()<noise?1-label:label]
+ })}
+ return [sample(150),sample(75)]
+}
+function fit4(train,k){
+ let w=[0,0,0];
+ for(let e=0;e<240;e++){
+ let g=[0,0,0];
+ for(let [x,y,c] of train){
+ let err=1/(1+Math.exp(-(w[0]*x+w[1]*y+w[2])))-c;
+ g[0]+=err*x;g[1]+=err*y;g[2]+=err
+ }
+ w=w.map((v,i)=>v-.6*g[i]/train.length)
+ }
+ function tree(rows,depth){
+ let count=rows.reduce((s,r)=>s+r[2],0);
+ if(!depth||count===rows.length||!count)return ()=>+(count*2>=rows.length);
+ let best=Infinity,key,t;
+ for(let j of [0,1]){
+ let a=rows.slice().sort((u,v)=>u[j]-v[j]),pos=0;
+ for(let n=1;n<a.length;n++){
+ pos+=a[n-1][2];if(a[n-1][j]===a[n][j])continue;
+ let other=count-pos,b=a.length-n;
+ let loss=2*pos*(1-pos/n)+2*other*(1-other/b);
+ if(loss<best){best=loss;key=j;t=(a[n-1][j]+a[n][j])/2}
+ }}
+ if(key===undefined)return ()=>+(count*2>=rows.length);
+ let lo=tree(rows.filter(a=>a[key]<t),depth-1),hi=tree(rows.filter(a=>a[key]>=t),depth-1);
+ return (x,y)=>((key?y:x)<t?lo:hi)(x,y)
+ }
+ let near=(x,y)=>{
+ let ds=[],ys=[];
+ for(let [a,b,label] of train){let d=(a-x)**2+(b-y)**2;
+ if(ds.length===k&&d>=ds[k-1])continue;
+ let i=ds.length;while(i&&ds[i-1]>d)i--;
+ ds.splice(i,0,d);ys.splice(i,0,label);if(ds.length>k){ds.pop();ys.pop()}}
+ return +(ys.reduce((s,v)=>s+v,0)*2>=k)
+ };
+ return [['Logistic regression',(x,y)=>+(w[0]*x+w[1]*y+w[2]>=0)],['k-NN · k = '+k,near],['Decision tree',tree(train,4)]]
+}
+function metrics4(rows,predict){
+ let cm=[0,0,0,0];for(let [x,y,c] of rows)cm[c*2+predict(x,y)]++;
+ let [tn,fp,fn,tp]=cm;return {cm,acc:(tp+tn)/rows.length,precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null}
+}
+function ml4(root){
+ root.innerHTML=`<p>Can a straight boundary separate the classes? Compare three classifiers trained on the same 150 points and evaluated on 75 separate points.</p><div class="fields4">${choose4('set4','Dataset',['Linear','XOR','Circle'],1)}${field4('noise4','Label flips %',0,50,5)}${choose4('k4','Neighbors',[1,3,5,9,15],2)}${field4('mlSeed4','Seed',0,999999,105)}<button id="train4" class="ink">Train models</button></div><div id="models4" aria-live="polite"></div><details><summary>Training and evaluation</summary><p>Inputs are sampled uniformly from [−1,1)². For XOR, the positive class has exactly one coordinate greater than zero. Each label flips independently with the chosen probability. Logistic regression uses 240 gradient steps on mean binary cross-entropy with learning rate 0.6. k-NN uses Euclidean distance. The tree chooses axis-aligned splits by weighted Gini impurity to depth four.</p><p>Accuracy = (TP + TN) / N. Precision = TP / (TP + FP). Recall = TP / (TP + FN). A dash means a zero denominator. A model can memorize training points, so compare the separate evaluation scores. After tuning on these points, use a fresh seed to check the result.</p></details>`;
+ function run(){
+ let out=get('models4');
+ try{
+ let seed=number4('mlSeed4'),noise=number4('noise4'),kind=get('set4').selectedIndex,k=+get('k4').value;
+ let [train,test]=data4(seed,kind,noise/100),models=fit4(train,k),pct=v=>v===null?'—':(v*100).toFixed(1)+'%';
+ let reports=models.map(([n,p])=>[n,metrics4(train,p),metrics4(test,p)]),best=Math.max(...reports.map(a=>a[2].acc));
+ out.innerHTML='<div class="plots4">'+models.map(([n],i)=>'<div><h4>'+n+'</h4><canvas width="300" height="240" aria-label="'+n+' decision regions" id="plot4'+i+'"></canvas></div>').join('')+'</div><small>Background = predicted class. Dots = actual evaluation labels. Teal is 0 and orange is 1. A mismatched dot is an error.</small>'+tab4(['Model','Train','Evaluation','Precision','Recall','TN / FP / FN / TP'],reports.map(([n,a,b])=>[n,pct(a.acc),pct(b.acc),pct(b.precision),pct(b.recall),b.cm.join(' / ')]),reports.map(a=>a[2].acc===best?'good4':''))+note4('Highest evaluation accuracy on this split · '+reports.filter(a=>a[2].acc===best).map(a=>a[0]).join(' and ')+' ('+pct(best)+'). Try another seed to test stability.')+'<button id="pred4">Download predictions · CSV</button>';
+ models.forEach(([,p],i)=>{
+ let g=get('plot4'+i).getContext('2d');
+ for(let y=0;y<240;y+=4)for(let x=0;x<300;x+=4){g.fillStyle=p((x+2)/150-1,1-(y+2)/120)?'#ffdbab':'#bce7db';g.fillRect(x,y,4,4)}
+ g.strokeStyle='#102b332f';g.beginPath();g.moveTo(150,0);g.lineTo(150,240);g.moveTo(0,120);g.lineTo(300,120);g.stroke();
+ for(let [x,y,v] of test){g.beginPath();g.arc((x+1)*150,(1-y)*120,3.6,0,Math.PI*2);g.fillStyle=v?'#b2490a':'#005952';g.fill();g.strokeStyle='white';g.stroke()}
+ });
+ get('pred4').onclick=()=>csv4('predictions',[['dataset','seed','flip_percent','x','y','label',...models.map(m=>m[0])],...test.map(r=>[get('set4').value,seed,noise,...r,...models.map(m=>m[1](r[0],r[1]))])])
+ }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ }
+ root.oninput=()=>get('models4').textContent='Train again to use these inputs.';get('train4').onclick=run;run()
+}
+function verifyPlus(){
+ let n=0;function test(v,label){if(!v)throw Error(label);n++}
+ test(models4('P -> Q; P','Q').bad===0,'Modus ponens');
+ test(models4('P -> Q; Q','P').bad===1,'Converse');
+ test(models4('P; !P','Q').count===0,'Contradiction');
+ test(models4('','(P -> Q) <-> (!Q -> !P)').yes===4,'Contrapositive');
+ test(models4('','P -> Q -> P').yes===4,'Associativity');
+ for(let text of ['(P','Q &','X Y','A -> -> B','']){let caught=false;try{models4('',text)}catch{caught=true}test(caught,'Invalid formula')}
+ for(let i=1;i<=5;i++){
+ let a=solver4('A,1,2\nB,2,3\nC,1,3',i);
+ test(a.ok===(i>=3)&&(!a.ok||new Set(a.assignment).size===3),'Clique');
+ test(solver4('A,1\nB,2',i).ok,'Disjoint courses')
+ }
+ for(let row of lines4)for(let side of [-1,1]){
+ let b=Array(30).fill(0);row.forEach(i=>b[i]=side);test(winning4(b)===side,'Four in a row')
+ }
+ let b=Array(30).fill(0);b[24]=b[25]=b[26]=-1;b[29]=b[23]=1;
+ test(minimax4(b,4,true).col===3,'Forced block');
+ let rnd=rng4(711);
+ for(let trial=0;trial<12;trial++){
+ b.fill(0);
+ for(let j=0;j<1+2*(trial%5);j++){let c=Math.floor(6*rnd());while(drop4(b,c)<0)c=(c+1)%6;b[drop4(b,c)]=j%2?1:-1;if(winning4(b))break}
+ if(winning4(b))b.fill(0);
+ let a=minimax4(b,4,true),f=minimax4(b,4,false);test(a.v===f.v&&a.col===f.col&&a.visited<=f.visited,'Alpha-beta equivalence')
+ }
+ for(let type=0;type<3;type++){
+ let [train,valid]=data4(105,type,0);
+ if(type===1)test([...train,...valid].every(([x,y,v])=>v===+((x>0)!==(y>0))),'XOR quadrant labels');
+ for(let [name,p] of fit4(train,5)){
+ let z=metrics4(valid,p);test(z.cm.reduce((s,a)=>s+a,0)===75&&z.acc>=0&&z.acc<=1,name)
+ }}
+ let known=metrics4([[0,0,0],[0,1,0],[1,0,1],[1,1,1]],(x,y)=>y);test(known.cm.every(x=>x===1)&&known.precision===.5&&known.recall===.5,'Confusion matrix');
+ let map=NV.campus(),r=trials4(map,20,7,.1);
+ test(r.rows.length===80&&r.groups[0].every(a=>a.gap===0),'Paired benchmark');
+ test(trials4(map,3,7,1).groups.every(a=>!a.length),'Disconnected trials');
+ test(stats4([1,2,3])[1]===1,'Sample deviation');
+ return n
+}
+
+return {city,show,advanced,course,verifyPlus}})();</script></body></html>
