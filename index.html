@@ -434,9 +434,33 @@ global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball
 @media(max-width:660px){.cols4{grid-template-columns:1fr;gap:10px}#work4 .plots4{grid-template-columns:1fr}.plots4 canvas{max-width:305px;margin:auto}#plusPage .menu4 button{font-size:12px;padding:7px}.advCards{grid-template-columns:1fr 1fr}.advCards button{padding:13px}.advCards b{font-size:16px}#work4 .fields4{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.grid4 .last4{animation:none}}
 .grid4 .win4{outline:3px solid #d2ff77;box-shadow:0 0 14px #c0ff70}
+#newLabs{display:flex;align-items:center;gap:9px;background:#123936;border-radius:18px;padding:16px 20px;margin-top:15px;flex-wrap:wrap;color:white}
+#newLabs div{margin-right:auto}#newLabs strong{display:block;font-size:19px}
+#newLabs small{color:#c3fa91;letter-spacing:1px;font-size:11px}
+#newLabs button{border:1px solid #ffffff4d;color:white;background:transparent}
+#newLabs button.lime{color:#10312d;background:#c3fa91}
+#newLabs button:hover{background:white;color:#10312d}
+#plusPage .menu4{display:grid;grid-template-columns:repeat(5,1fr)}
+#plusPage .menu4 button{min-width:0;padding:8px 3px}
+#plusPage .desk5{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plusPage .desk5 button{font-size:16px;text-align:left;white-space:normal;line-height:1.35;background:#f1f7f1;padding:15px;border:1px solid #d8e6dc}
+#plusPage .desk5 button:hover{background:#e1f6c8}
+.desk5 small{display:block;font-weight:400;margin-top:4px}
+.desk5 b{color:#157662;margin-right:9px}
+#work4 .surface5{width:100%;display:block;border-radius:15px;background:#0c3233;touch-action:none;cursor:grab}
+#work4 .proof5{max-height:290px;overflow:auto;padding:0 10px}
+#work4 .proof5 li{padding:6px 0;font:14px/1.4 monospace}
+#work4 .proof5 li:last-child{font-weight:700;color:#135e37}
+#work4 .metric5{background:#113b39;color:#c6ff9f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:8px 0}
+#work4 .metric5 small{display:block;color:white;font-weight:400;font-size:14px}
+#work4 .fields4 button{min-height:42px}
+#work4 .route5{background:#edf5ed;padding:8px 12px;border-left:3px solid #498d69;margin-bottom:6px}
+#work4 .robot5{touch-action:auto;cursor:auto}
+#work4 .ink:disabled{opacity:.5}
+@media(max-width:700px){#newLabs{padding:13px;gap:6px}#newLabs div{width:100%}#newLabs button{font-size:12px;padding:9px 6px;flex:1}#plusPage .menu4{display:flex}#plusPage .desk5{grid-template-columns:1fr}#plusPage .desk5 button{padding:10px}#work4 .fields4 button{padding:6px;font-size:13px}}
 </style></head><body><header class="mainbar"><button class="logo" onclick="window.scrollTo(0,0)"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#133635"/><path d="M7 24L17 9L28 23L13 18L17 9" fill="none" stroke="#c4fc87" stroke-width="2"/><g fill="#eefbdc"><circle cx="7" cy="24" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="28" cy="23" r="3"/></g></svg>NeuroVerse AI</button><div class="links"><button onclick="jump('nv')">Competition</button><button onclick="jump('hub')">Experiments</button><button onclick="go(0)">Course</button><button onclick="jump('review')">Viva & tests</button><button class="dark" onclick="tourAI(0)">▷ Present</button></div></header><main>
 <section class="hero"><div><div class="eyebrow">CASPAM &nbsp; / &nbsp; BS Artificial Intelligence</div><h1>Can you<br><em>outsmart A*?</em></h1><p>Race across a simulated BZU campus. Pick your route, challenge a search algorithm and see exactly why it chose a different road.</p><button class="lime" onclick="NV.open(1)">Play Human vs AI &nbsp; ↗</button> <button class="glass" onclick="go(0)">All 9 modules</button> <button class="glass" onclick="Plus.city(true)">▷ Watch intro</button></div><div class="brain"><canvas id="hero" aria-label="Illustrative layered neural network"></canvas><div class="fig">FIG 01 &nbsp; / &nbsp; SIGNAL FLOW <button class="glass" id="freeze">Pause</button></div></div></section>
-<nav class="extraNav" aria-label="Competition shortcuts">
+<div id="newLabs"><div><small>CS 205 &nbsp; / &nbsp; RESEARCH STUDIO</small><strong>Explore the new experiments</strong></div><button onclick="Plus.advanced(9)">Robot lab</button><button onclick="Plus.advanced(7)">3D clusters</button><button class="lime" onclick="Plus.studio()">All upgrades ↗</button></div><nav class="extraNav" aria-label="Competition shortcuts">
 <button class="raceLink" onclick="NV.open(5)">⚑ &nbsp; Race algorithms</button><button onclick="Plus.advanced(0)" class="raceLink">Advanced labs ↗</button><button onclick="Plus.city(false)">3D campus</button><button onclick="Plus.show(0)">Proofs</button><button onclick="Plus.show(1)">Worked examples</button><button onclick="Plus.show(2)">Viva practice</button><button onclick="Plus.show(3)">My progress</button>
 </nav>
 <dialog id="plusBox" aria-labelledby="plusTitle">
@@ -938,7 +962,7 @@ function checksAI(){
  for(let mask=0;mask<32;mask++)for(let goal of ['Busy','Blocked','Detour']){
  let a=chainAI(factNames.filter((_,i)=>mask&(1<<i)),goal);let busy=(mask&3)===3,blocked=busy||(mask&12)===12;check(a.f===a.b&&a.b===(goal==='Busy'?busy:goal==='Blocked'?blocked:blocked&&!!(mask&16)),'Rule '+mask)}
  let model=fitMail('mail blue\nspam red');check(Math.abs(model('red').p-2/3)<1e-9,'Posterior');check(model('unseen').p===.5,'Prior');check(model('blue red').p===.5,'Symmetry');
- let advancedCount=Plus.verifyPlus(),extended=NV.verify()+advancedCount; $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include logic, scheduling, games, classification, benchmarks, race route costs and all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
+ let advancedCount=Plus.verifyPlus(),extended=NV.verify()+advancedCount; $('checksAI').textContent=(n+extended).toLocaleString()+' checks passed · '+extended+' competition checks include resolution, inheritance, clustering, Q-learning, scheduling, games, classification, benchmarks, race route costs and all campus endpoint pairs across eight presets, neural gradient checks and seeded training. '+n+' core checks passed · 120 seeded maps compared with repeated edge relaxation, 96 logic cases and 3 classifier calculations. They do not certify every course example or guarantee Q-learning convergence.'
  }catch(e){$('checksAI').textContent='Failed after '+n+' checks · '+e.message}
 }
 let slideAI=0;
@@ -1390,7 +1414,7 @@ let autoplay=0,cinema=0,session=null,localOK=true;
 let state={name:'',trials:[],read:[]};
 try{let raw=JSON.parse(localStorage.getItem('nv-student-v3'));if(raw&&Array.isArray(raw.trials)&&Array.isArray(raw.read))state=raw}catch{localOK=false}
 function persist(){try{localStorage.setItem('nv-student-v3',JSON.stringify(state))}catch{localOK=false}}
-function cleanup(){clearInterval(autoplay);clearInterval(replay4);autoplay=0;cancelAnimationFrame(cinema);cinema=0}
+function cleanup(){clearInterval(autoplay);clearInterval(replay4);clearInterval(loop5);loop5=0;autoplay=0;cancelAnimationFrame(cinema);cinema=0}
 panel.onclose=cleanup;get('plusClose').onclick=()=>panel.close();
 function box(title){
  cleanup();NV.pause();pauseAI();stop();get('plusTitle').textContent=title;page.innerHTML='';
@@ -1477,18 +1501,21 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()
 function quiz(ids=bank.map((_,i)=>i)){
  session={ids:shuffle(ids),step:0,score:0,miss:[],order:[],answer:null};question()
 }
+let roman5=false;
 function question(){
- box('Viva practice');
+ box(roman5?'Viva ki tayari':'Viva practice');
  let s=session,i=s.ids[s.step];
  if(i===undefined){
  page.innerHTML='<h3>'+s.score+' / '+s.ids.length+' correct</h3><p>'+(s.miss.length?'Review '+s.miss.map(j=>short[j+1]).join(', ')+'.':'All answers correct. Explain one result aloud using the campus map.')+'</p><div class="studyFoot">'+(s.miss.length?'<button id="retryV">Retry missed</button>':'')+'<button id="againV">New quiz</button><button id="dashboardV" class="ink">My progress</button></div>';
  if(s.miss.length)get('retryV').onclick=()=>quiz([...s.miss]);get('againV').onclick=()=>quiz();get('dashboardV').onclick=dashboard;return
  }
- let q=bank[i];if(!s.order.length)s.order=shuffle([1,2,3]);
- page.innerHTML='<small>QUESTION '+(s.step+1)+' / '+s.ids.length+' &nbsp; · &nbsp; '+short[i+1]+' &nbsp; · &nbsp; '+s.score+' correct</small><h3>'+q[0]+'</h3><p>Answer aloud, then choose the best response.</p>'+s.order.map(k=>'<button class="response" data-answer="'+k+'">'+q[k]+'</button>').join('')+'<div id="reasonV" role="status"></div><div class="studyFoot"><button id="forwardV" class="ink" disabled>Continue →</button></div>';
+ let q=(roman5?urdu5:bank)[i];if(!s.order.length)s.order=shuffle([1,2,3]);
+ page.innerHTML='<small>QUESTION '+(s.step+1)+' / '+s.ids.length+' &nbsp; · &nbsp; '+short[i+1]+' &nbsp; · &nbsp; '+s.score+' correct</small><h3>'+q[0]+'</h3><p>'+(roman5?'Pehle zubani jawab dein, phir sahi option chunein.':'Answer aloud, then choose the best response.')+'</p>'+s.order.map(k=>'<button class="response" data-answer="'+k+'">'+q[k]+'</button>').join('')+'<div id="reasonV" role="status"></div><div class="studyFoot"><button id="forwardV" class="ink" disabled>Continue →</button></div>';
+ page.insertAdjacentHTML('afterbegin','<div class="studyFoot"><button id="toggle5">'+(roman5?'English':'Roman Urdu')+'</button></div>');
+ get('toggle5').onclick=()=>{roman5=!roman5;question()};
  function answer(k){
  page.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;let j=+b.dataset.answer;if(j===1)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
- get('reasonV').innerHTML='<div class="studyStep"><b>'+(k===1?'Correct':'Correct answer · '+q[1])+'</b>'+q[4]+'</div>';get('forwardV').disabled=false
+ get('reasonV').innerHTML='<div class="studyStep"><b>'+(k===1?(roman5?'Bilkul sahi':'Correct'):(roman5?'Sahi jawab · ':'Correct answer · ')+q[1])+'</b>'+q[4]+'</div>';get('forwardV').disabled=false
  }
  if(s.answer)answer(s.answer);
  page.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(s.answer)return;let k=s.answer=+b.dataset.answer;if(k===1)s.score++;else s.miss.push(i);state.trials.push([i,k===1]);persist();answer(k)});
@@ -1604,15 +1631,27 @@ function city(intro){
  if(opening)play();else freeze()
 }
 
-let replay4=0;
-const labNames=['Timetable solver','Benchmarks','Orbit Four','Logic solver','ML comparison'];
-const descriptions=['Assign exam slots without clashes.','Compare four searches on the same trials.','Challenge Minimax and inspect its choices.','Build truth tables and test entailment.','Train three classifiers on the same data.'];
+let replay4=0,loop5=0;
+const labNames=['Timetable solver','Benchmarks','Orbit Four','Logic solver','ML comparison','Expert rules','Semantic map','3D K-Means','Scaling','Robot lab'];
+const descriptions=['Assign exam slots without clashes.','Compare four searches on the same trials.','Challenge Minimax and inspect its choices.','Build truth tables and test entailment.','Compare models on Iris and Wine.','Trace uncertain evidence.','Explore inherited properties.','Cluster points in three dimensions.','Measure search as maps grow.','Train a campus courier.'];
 document.querySelector('.advCards').innerHTML=labNames.map((n,i)=>`<button onclick="Plus.advanced(${i})"><small>0${i+1} &nbsp; ↗</small><b>${n}</b><span>${descriptions[i]}</span></button>`).join('');
-function course(i){return [[0],[3],[3],[1],[1],[2],[3],[4],[4],[0]][i].map(k=>'<button onclick="Plus.advanced('+k+')">'+labNames[k]+' ↗</button>').join('')}
+function course(i){return [[0],[5],[3,6],[1,8],[1,9],[2],[3],[4,7],[4],[0,9]][i].map(k=>'<button onclick="Plus.advanced('+k+')">'+labNames[k]+' ↗</button>').join('')}
 function advanced(i){
  box(labNames[i]);
  page.innerHTML='<nav class="menu4" aria-label="Advanced labs">'+labNames.map((n,j)=>'<button aria-pressed="'+(i===j)+'" onclick="Plus.advanced('+j+')">'+n+'</button>').join('')+'</nav><div id="work4"></div>';
- [schedule4,bench4,game4,logic4,ml4][i](get('work4'))
+ [schedule4,bench4,game4,logic4,ml4,expert5,semantic5,cluster5,scaling5,robot5][i](get('work4'));
+ const bottom=document.createElement('div');bottom.className='studyFoot';bottom.innerHTML='<button onclick="Plus.studio()">All upgrades</button><button id="pdf5" class="ink">Download PDF report ↓</button><small id="pdfStatus"></small>';page.append(bottom);get('pdf5').onclick=()=>report5(i);
+ get('pdfStatus').setAttribute('role','status');
+ setReportReady5(![2,9].includes(i) && get('work4').dataset.ready!=='false');
+ if(![2,7,9].includes(i))get('work4').addEventListener('input',()=>setReportReady5(false))
+}
+function setReportReady5(ready){
+ const root=get('work4'),btn=get('pdf5');
+ root.dataset.ready=String(ready);
+ if(!btn)return;
+ btn.disabled=!ready;
+ btn.style.opacity=ready?'1':'.55';
+ get('pdfStatus').textContent=ready?'':'Run the experiment with valid inputs to enable export.'
 }
 const safe4=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const note4=(s,bad=false)=>'<div class="note4 '+(bad?'bad4':'')+'">'+s+'</div>';
@@ -1652,12 +1691,12 @@ function schedule4(root){
 Calculus, A, Ali
 Networks, B, Ali
 Databases, B, Khan
-English, A, B, Noor</textarea></label><small>One course per line. Tags are case-insensitive. A shared tag creates a conflict.</small><div class="fields4">${field4('slots4','Available slots',1,12,3)}<button class="ink" id="solve4">Solve timetable</button></div><button id="tight4">Try two slots</button></div><div id="result4" aria-live="polite"></div></div><details><summary>Why the solver works</summary><p>Each course is a variable with a domain of available slots. Each conflict requires different values. We pick the course with the fewest legal slots and try each feasible assignment, undoing failed branches. Unused slots are interchangeable, so trying just the first unused slot loses no distinct schedule up to renaming. Every step assigns one more course or backtracks in a finite tree. Exhausting the tree proves infeasibility under these constraints.</p></details>`;
+English, A, B, Noor</textarea></label><small>One course per line. Tags are case-insensitive. A shared tag creates a conflict.</small><div class="fields4">${field4('slots4','Available slots',1,12,3)}<button class="ink" id="solve4">Solve timetable</button></div><button id="tight4">Try two slots</button><hr><h3>Genetic scheduling</h3><div class="fields4">${field4('mutation5','Mutation %',0,100,12)}${field4('generation5','Generations',1,300,60)}${field4('gaSeed','Seed',0,99999,71)}</div><button id="evolve5" class="ink">Evolve timetable</button></div><div id="result4" aria-live="polite"></div></div><details><summary>Why the solver works</summary><p>Each course is a variable with a domain of available slots. Each conflict requires different values. We pick the course with the fewest legal slots and try each feasible assignment, undoing failed branches. Unused slots are interchangeable, so trying just the first unused slot loses no distinct schedule up to renaming. Every step assigns one more course or backtracks in a finite tree. Exhausting the tree proves infeasibility under these constraints.</p></details>`;
  function run(){let out=get('result4');try{
  let {ok,courses,adj,assignment,log,steps}=solver4(get('list4').value,number4('slots4'));
  out.innerHTML=note4('<b>'+(ok?'Feasible timetable':'No feasible timetable')+'</b><br>'+adj.reduce((s,r)=>s+r.length,0)/2+' conflicts · '+steps+' assignments tried',!ok)+tab4(['Course','Slot','Conflicts with'],courses.map((n,i)=>[n,assignment[i]||'—',adj[i].map(j=>courses[j]).join(', ')||'None']))+'<details><summary>Backtracking trace · first 100 events</summary><ol>'+log.map(s=>'<li>'+safe4(s)+'</li>').join('')+'</ol></details>'
- }catch(e){out.innerHTML=note4(safe4(e.message),true)}}
- root.oninput=()=>get('result4').textContent='Solve again to apply your changes.';get('solve4').onclick=run;get('tight4').onclick=()=>{get('slots4').value=2;run()};run()
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}}
+ root.oninput=()=>get('result4').textContent='Solve again to apply your changes.';get('evolve5').onclick=evolve5;get('solve4').onclick=run;get('tight4').onclick=()=>{get('slots4').value=2;run()};run()
 }
 function parse4(input,vars){
  let seq=input.replaceAll('↔','<->').replaceAll('→','->').replaceAll('∧','&').replaceAll('∨','|').replaceAll('¬','!').match(/<->|->|[A-Za-z][A-Za-z0-9_]*|[^\s]/gu)||[],at=0;
@@ -1697,8 +1736,8 @@ function logic4(root){
  let out=get('answer4');try{
  let {keys,parts,rows,classes,count,bad,yes,witness}=models4(get('kb4').value,get('query4').value);
  let result=!count?'Vacuously entailed. The premises are inconsistent, so no assignment satisfies them.':bad?'Not entailed. Counterexample: '+safe4(witness)+'.':'Entailed. No row has true premises and a false query.';
- out.innerHTML=note4('<b>'+result+'</b><br>Query alone: '+(!yes?'contradiction':yes===rows.length?'tautology':'contingent')+' · '+rows.length+' assignments · '+count+' satisfy the premises · '+bad+' counterexamples.',bad||!count)+parts.map((v,i)=>'S'+(i+1)+' = '+safe4(v)).join(' &nbsp; · &nbsp; ')+tab4([...keys,...parts.map((_,i)=>'S'+(i+1)),'All premises','Query'],rows,classes)+'<small>Green rows support the query. Orange rows refute entailment. With n Boolean variables, the table enumerates all 2ⁿ assignments.</small>'
- }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ out.innerHTML=note4('<b>'+result+'</b><br>Query alone: '+(!yes?'contradiction':yes===rows.length?'tautology':'contingent')+' · '+rows.length+' assignments · '+count+' satisfy the premises · '+bad+' counterexamples.',bad||!count)+parts.map((v,i)=>'S'+(i+1)+' = '+safe4(v)).join(' &nbsp; · &nbsp; ')+tab4([...keys,...parts.map((_,i)=>'S'+(i+1)),'All premises','Query'],rows,classes)+'<small>Green rows support the query. Orange rows refute entailment. With n Boolean variables, the table enumerates all 2ⁿ assignments.</small>'+resolutionPanel5(parts,get('query4').value)
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}
  }
  root.oninput=()=>get('answer4').textContent='Evaluate to update the table.';get('infer4').onclick=run;
  for(let [id,k,q] of [['chain4','P -> Q; Q -> R; P','R'],['false4','P -> Q; Q','P'],['taut4','','(P -> Q) <-> (~Q -> ~P)']])get(id).onclick=()=>{get('kb4').value=k;get('query4').value=q;run()};run()
@@ -1739,7 +1778,7 @@ function bench4(root){
  let delta=groups[0].map((x,j)=>groups[1][j].visits-x.visits);
  out.innerHTML=note4('<b>'+m+' of '+n+' trials had an open route.</b> '+(m?'Paired visit difference (UCS − A*) = '+fmt(delta)+'. Positive values favor A*.':'Reduce closures or reopen roads.'),!m)+(m?tab4(['Search','Visits ± SD','Minutes ± SD','Optimal','Mean cost / UCS'],data)+'<small>Average minutes on solvable trials</small>'+groups.map((a,i)=>{let avg=stats4(a.map(v=>v.cost))[0];return '<div>'+alg4[i]+' · '+avg.toFixed(2)+'<span class="bar4"><i style="width:'+100*avg/Math.max(...groups.map(g=>stats4(g.map(v=>v.cost))[0]))+'%"></i></span></div>'}).join(''):'')+'<div class="studyFoot"><button id="download4">Download '+rows.length+' rows · CSV</button></div>';
  get('download4').onclick=()=>csv4('benchmark',[['seed','extra_closure_pct','trial','start','goal','algorithm','minutes','visits','UCS_minutes','extra_minutes','route','roads_zero_based'],...rows.map(r=>[seed,rate,...r])])
- }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}
  }
  root.oninput=()=>get('results4').textContent='Run again to update the results.';get('run4').onclick=run;run()
 }
@@ -1785,6 +1824,7 @@ function game4(root){
  get('turn4').textContent=win===1?'Moons win.':win===-1?'You win!':end?'Draw.':'Your turn · ★ Stars vs ☾ Moons';
  get('board4').innerHTML=Array.from({length:6},(_,c)=>'<button aria-label="Drop in column '+(c+1)+'" '+(end||b[c]?'disabled':'')+'>'+ (c+1)+Array.from({length:5},(_,y)=>{let i=y*6+c;return '<span class="'+(b[i]===1?'moon4':b[i]?'star4':'')+(i===last?' last4':'')+(line.includes(i)?' win4':'')+'">'+(b[i]===1?'☾':b[i]?'★':'')+'</span>'}).join('')+'</button>').join('');
  Array.from(get('board4').children).forEach((button,i)=>button.onclick=()=>play(i));get('undo4').disabled=!history.length;
+ setReportReady5(!!tree);get('tree4').dataset.depth=tree?.depth??'';
  if(!tree)get('tree4').innerHTML=note4('Play a move or try the forced block to see the AI compare its legal moves.');else display()
  }
  function display(){
@@ -1862,14 +1902,14 @@ function metrics4(rows,predict){
  let [tn,fp,fn,tp]=cm;return {cm,acc:(tp+tn)/rows.length,precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null}
 }
 function ml4(root){
- root.innerHTML=`<p>Can a straight boundary separate the classes? Compare three classifiers trained on the same 150 points and evaluated on 75 separate points.</p><div class="fields4">${choose4('set4','Dataset',['Linear','XOR','Circle'],1)}${field4('noise4','Label flips %',0,50,5)}${choose4('k4','Neighbors',[1,3,5,9,15],2)}${field4('mlSeed4','Seed',0,999999,105)}<button id="train4" class="ink">Train models</button></div><div id="models4" aria-live="polite"></div><details><summary>Training and evaluation</summary><p>Inputs are sampled uniformly from [−1,1)². For XOR, the positive class has exactly one coordinate greater than zero. Each label flips independently with the chosen probability. Logistic regression uses 240 gradient steps on mean binary cross-entropy with learning rate 0.6. k-NN uses Euclidean distance. The tree chooses axis-aligned splits by weighted Gini impurity to depth four.</p><p>Accuracy = (TP + TN) / N. Precision = TP / (TP + FP). Recall = TP / (TP + FN). A dash means a zero denominator. A model can memorize training points, so compare the separate evaluation scores. After tuning on these points, use a fresh seed to check the result.</p></details>`;
+ root.innerHTML=`<p>Can a straight boundary separate the classes? Train three classifiers with identical observations and the same held-out split.</p><div class="fields4">${choose4('set4','Dataset',['Linear','XOR','Circle','Iris','Wine'],3)}${field4('noise4','Label flips %',0,50,5)}${choose4('k4','Neighbors',[1,3,5,9,15],2)}${field4('mlSeed4','Seed',0,999999,105)}<button id="train4" class="ink">Train models</button></div><div id="models4" aria-live="polite"></div><details><summary>Training and evaluation</summary><p>Synthetic inputs are sampled uniformly from [−1,1)². Real datasets use two selected measurements scaled to fixed display ranges, a seeded split by class and optional flips of training labels only. For XOR, the positive class has exactly one coordinate greater than zero. Each synthetic label flips independently with the chosen probability. Logistic regression uses 240 gradient steps on mean binary cross-entropy with learning rate 0.6. k-NN uses Euclidean distance. The tree chooses axis-aligned splits by weighted Gini impurity to depth four.</p><p>Accuracy = (TP + TN) / N. Precision = TP / (TP + FP). Recall = TP / (TP + FN). A dash means a zero denominator. A model can memorize training points, so compare the separate evaluation scores. After tuning on these points, use a fresh seed to check the result.</p></details>`;
  function run(){
  let out=get('models4');
  try{
  let seed=number4('mlSeed4'),noise=number4('noise4'),kind=get('set4').selectedIndex,k=+get('k4').value;
- let [train,test]=data4(seed,kind,noise/100),models=fit4(train,k),pct=v=>v===null?'—':(v*100).toFixed(1)+'%';
+ let [train,test,caption]=kind>=3?real5(kind-3,seed,noise/100):data4(seed,kind,noise/100),models=fit4(train,k),pct=v=>v===null?'—':(v*100).toFixed(1)+'%';
  let reports=models.map(([n,p])=>[n,metrics4(train,p),metrics4(test,p)]),best=Math.max(...reports.map(a=>a[2].acc));
- out.innerHTML='<div class="plots4">'+models.map(([n],i)=>'<div><h4>'+n+'</h4><canvas width="300" height="240" aria-label="'+n+' decision regions" id="plot4'+i+'"></canvas></div>').join('')+'</div><small>Background = predicted class. Dots = actual evaluation labels. Teal is 0 and orange is 1. A mismatched dot is an error.</small>'+tab4(['Model','Train','Evaluation','Precision','Recall','TN / FP / FN / TP'],reports.map(([n,a,b])=>[n,pct(a.acc),pct(b.acc),pct(b.precision),pct(b.recall),b.cm.join(' / ')]),reports.map(a=>a[2].acc===best?'good4':''))+note4('Highest evaluation accuracy on this split · '+reports.filter(a=>a[2].acc===best).map(a=>a[0]).join(' and ')+' ('+pct(best)+'). Try another seed to test stability.')+'<button id="pred4">Download predictions · CSV</button>';
+ out.innerHTML=note4((caption||'Synthetic sample · uniform points in [−1,1)²')+'<br>'+train.length+' training · '+test.length+' held out · seed '+seed)+'<div class="plots4">'+models.map(([n],i)=>'<div><h4>'+n+'</h4><canvas width="300" height="240" aria-label="'+n+' decision regions" id="plot4'+i+'"></canvas></div>').join('')+'</div><small>Background = predicted class. Dots = actual evaluation labels. Teal is 0 and orange is 1. A mismatched dot is an error.</small>'+tab4(['Model','Train','Evaluation','Precision','Recall','TN / FP / FN / TP'],reports.map(([n,a,b])=>[n,pct(a.acc),pct(b.acc),pct(b.precision),pct(b.recall),b.cm.join(' / ')]),reports.map(a=>a[2].acc===best?'good4':''))+note4('Highest evaluation accuracy on this split · '+reports.filter(a=>a[2].acc===best).map(a=>a[0]).join(' and ')+' ('+pct(best)+'). Try another seed to test stability.')+'<button id="pred4">Download predictions · CSV</button>';
  models.forEach(([,p],i)=>{
  let g=get('plot4'+i).getContext('2d');
  for(let y=0;y<240;y+=4)for(let x=0;x<300;x+=4){g.fillStyle=p((x+2)/150-1,1-(y+2)/120)?'#ffdbab':'#bce7db';g.fillRect(x,y,4,4)}
@@ -1877,7 +1917,7 @@ function ml4(root){
  for(let [x,y,v] of test){g.beginPath();g.arc((x+1)*150,(1-y)*120,3.6,0,Math.PI*2);g.fillStyle=v?'#b2490a':'#005952';g.fill();g.strokeStyle='white';g.stroke()}
  });
  get('pred4').onclick=()=>csv4('predictions',[['dataset','seed','flip_percent','x','y','label',...models.map(m=>m[0])],...test.map(r=>[get('set4').value,seed,noise,...r,...models.map(m=>m[1](r[0],r[1]))])])
- }catch(e){out.innerHTML=note4(safe4(e.message),true)}
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}
  }
  root.oninput=()=>get('models4').textContent='Train again to use these inputs.';get('train4').onclick=run;run()
 }
@@ -1916,8 +1956,398 @@ function verifyPlus(){
  let map=NV.campus(),r=trials4(map,20,7,.1);
  test(r.rows.length===80&&r.groups[0].every(a=>a.gap===0),'Paired benchmark');
  test(trials4(map,3,7,1).groups.every(a=>!a.length),'Disconnected trials');
- test(stats4([1,2,3])[1]===1,'Sample deviation');
+ test(stats4([1,2,3])[1]===1,'Sample deviation');verify5(test);
  return n
 }
 
-return {city,show,advanced,course,verifyPlus}})();</script></body></html>
+const realRows5=[[[1.4,0.2,0],[1.4,0.2,0],[1.3,0.2,0],[1.5,0.2,0],[1.4,0.2,0],[1.7,0.4,0],[1.4,0.3,0],[1.5,0.2,0],[1.4,0.2,0],[1.5,0.1,0],[1.5,0.2,0],[1.6,0.2,0],[1.4,0.1,0],[1.1,0.1,0],[1.2,0.2,0],[1.5,0.4,0],[1.3,0.4,0],[1.4,0.3,0],[1.7,0.3,0],[1.5,0.3,0],[1.7,0.2,0],[1.5,0.4,0],[1.0,0.2,0],[1.7,0.5,0],[1.9,0.2,0],[1.6,0.2,0],[1.6,0.4,0],[1.5,0.2,0],[1.4,0.2,0],[1.6,0.2,0],[1.6,0.2,0],[1.5,0.4,0],[1.5,0.1,0],[1.4,0.2,0],[1.5,0.2,0],[1.2,0.2,0],[1.3,0.2,0],[1.4,0.1,0],[1.3,0.2,0],[1.5,0.2,0],[1.3,0.3,0],[1.3,0.3,0],[1.3,0.2,0],[1.6,0.6,0],[1.9,0.4,0],[1.4,0.3,0],[1.6,0.2,0],[1.4,0.2,0],[1.5,0.2,0],[1.4,0.2,0],[4.7,1.4,1],[4.5,1.5,1],[4.9,1.5,1],[4.0,1.3,1],[4.6,1.5,1],[4.5,1.3,1],[4.7,1.6,1],[3.3,1.0,1],[4.6,1.3,1],[3.9,1.4,1],[3.5,1.0,1],[4.2,1.5,1],[4.0,1.0,1],[4.7,1.4,1],[3.6,1.3,1],[4.4,1.4,1],[4.5,1.5,1],[4.1,1.0,1],[4.5,1.5,1],[3.9,1.1,1],[4.8,1.8,1],[4.0,1.3,1],[4.9,1.5,1],[4.7,1.2,1],[4.3,1.3,1],[4.4,1.4,1],[4.8,1.4,1],[5.0,1.7,1],[4.5,1.5,1],[3.5,1.0,1],[3.8,1.1,1],[3.7,1.0,1],[3.9,1.2,1],[5.1,1.6,1],[4.5,1.5,1],[4.5,1.6,1],[4.7,1.5,1],[4.4,1.3,1],[4.1,1.3,1],[4.0,1.3,1],[4.4,1.2,1],[4.6,1.4,1],[4.0,1.2,1],[3.3,1.0,1],[4.2,1.3,1],[4.2,1.2,1],[4.2,1.3,1],[4.3,1.3,1],[3.0,1.1,1],[4.1,1.3,1],[6.0,2.5,2],[5.1,1.9,2],[5.9,2.1,2],[5.6,1.8,2],[5.8,2.2,2],[6.6,2.1,2],[4.5,1.7,2],[6.3,1.8,2],[5.8,1.8,2],[6.1,2.5,2],[5.1,2.0,2],[5.3,1.9,2],[5.5,2.1,2],[5.0,2.0,2],[5.1,2.4,2],[5.3,2.3,2],[5.5,1.8,2],[6.7,2.2,2],[6.9,2.3,2],[5.0,1.5,2],[5.7,2.3,2],[4.9,2.0,2],[6.7,2.0,2],[4.9,1.8,2],[5.7,2.1,2],[6.0,1.8,2],[4.8,1.8,2],[4.9,1.8,2],[5.6,2.1,2],[5.8,1.6,2],[6.1,1.9,2],[6.4,2.0,2],[5.6,2.2,2],[5.1,1.5,2],[5.6,1.4,2],[6.1,2.3,2],[5.6,2.4,2],[5.5,1.8,2],[4.8,1.8,2],[5.4,2.1,2],[5.6,2.4,2],[5.1,2.3,2],[5.1,1.9,2],[5.9,2.3,2],[5.7,2.5,2],[5.2,2.3,2],[5.0,1.9,2],[5.2,2.0,2],[5.4,2.3,2],[5.1,1.8,2]],[[3.06,5.64,0],[2.76,4.38,0],[3.24,5.68,0],[3.49,7.8,0],[2.69,4.32,0],[3.39,6.75,0],[2.52,5.25,0],[2.51,5.05,0],[2.98,5.2,0],[3.15,7.22,0],[3.32,5.75,0],[2.43,5.0,0],[2.76,5.6,0],[3.69,5.4,0],[3.64,7.5,0],[2.91,7.3,0],[3.14,6.2,0],[3.4,6.6,0],[3.93,8.7,0],[3.03,5.1,0],[3.17,5.65,0],[2.41,4.5,0],[2.88,3.8,0],[2.37,3.93,0],[2.61,3.52,0],[2.68,3.58,0],[2.94,4.8,0],[2.19,3.95,0],[2.97,4.5,0],[2.33,4.7,0],[3.25,5.7,0],[3.19,6.9,0],[2.69,3.84,0],[2.74,5.4,0],[2.53,4.2,0],[2.98,5.1,0],[2.68,4.6,0],[2.43,4.25,0],[2.64,3.7,0],[3.04,5.1,0],[3.29,6.13,0],[2.68,4.28,0],[3.56,5.43,0],[2.63,4.36,0],[3.0,5.04,0],[2.65,5.24,0],[3.17,4.9,0],[3.39,6.1,0],[2.92,6.2,0],[3.54,8.9,0],[3.27,7.2,0],[2.99,5.6,0],[3.74,7.05,0],[2.79,6.3,0],[2.9,5.85,0],[2.78,6.25,0],[3.0,6.38,0],[3.23,6.0,0],[3.67,6.8,0],[0.57,1.95,1],[1.09,3.27,1],[1.41,5.75,1],[1.79,3.8,1],[3.1,4.45,1],[1.75,2.95,1],[2.65,4.6,1],[3.18,5.3,1],[2.0,4.68,1],[1.3,3.17,1],[1.28,2.85,1],[1.02,3.05,1],[2.86,3.38,1],[1.84,3.74,1],[2.89,3.35,1],[2.14,3.21,1],[1.57,3.8,1],[2.03,4.6,1],[1.32,2.65,1],[1.85,3.4,1],[2.55,2.57,1],[2.26,2.5,1],[2.53,3.9,1],[1.58,2.2,1],[1.59,4.8,1],[2.21,3.05,1],[1.94,2.62,1],[1.69,2.45,1],[1.61,2.6,1],[1.69,2.8,1],[1.59,1.74,1],[1.5,2.4,1],[1.25,3.6,1],[1.46,3.05,1],[2.25,2.15,1],[2.26,3.25,1],[2.27,2.6,1],[0.99,2.5,1],[2.5,2.9,1],[3.75,4.5,1],[2.99,2.3,1],[2.17,3.3,1],[1.36,2.45,1],[2.11,2.8,1],[1.64,2.06,1],[1.92,2.94,1],[1.84,2.7,1],[2.03,3.4,1],[1.76,3.3,1],[2.04,2.7,1],[2.92,2.65,1],[2.58,2.9,1],[2.27,2.0,1],[2.03,3.8,1],[2.01,3.08,1],[2.29,2.9,1],[2.17,1.9,1],[1.6,1.95,1],[2.09,2.06,1],[1.25,3.4,1],[1.64,1.28,1],[2.79,3.25,1],[5.08,6.0,1],[2.13,2.08,1],[2.65,2.6,1],[3.03,2.8,1],[2.65,2.76,1],[3.15,3.94,1],[2.24,3.0,1],[2.45,2.12,1],[1.75,2.6,1],[1.25,4.1,2],[1.22,5.4,2],[1.09,5.7,2],[1.2,5.0,2],[0.58,5.45,2],[0.66,7.1,2],[0.47,3.85,2],[0.6,5.0,2],[0.48,5.7,2],[0.6,4.92,2],[0.5,4.6,2],[0.5,5.6,2],[0.52,4.35,2],[0.8,4.4,2],[0.78,8.21,2],[0.55,4.0,2],[0.34,4.9,2],[0.65,7.65,2],[0.76,8.42,2],[1.39,9.4,2],[1.57,8.6,2],[1.36,10.8,2],[1.28,7.1,2],[0.83,10.52,2],[0.58,7.6,2],[0.63,7.9,2],[0.83,9.01,2],[0.58,7.5,2],[1.31,13.0,2],[1.1,11.75,2],[0.92,7.65,2],[0.56,5.88,2],[0.6,5.58,2],[0.7,5.28,2],[0.68,9.58,2],[0.47,6.62,2],[0.92,10.68,2],[0.66,10.26,2],[0.84,8.66,2],[0.96,8.5,2],[0.49,5.5,2],[0.51,9.899999,2],[0.7,9.7,2],[0.61,7.7,2],[0.75,7.3,2],[0.69,10.2,2],[0.68,9.3,2],[0.76,9.2,2]]];
+function studio(){
+ box('Research studio');
+ let entries=[['Expert rules','Combine evidence for an extra shuttle.',5],['Semantic network','Trace defaults and exceptions across campus.',6],['Resolution proofs','Derive the empty clause or find a counterexample.',3],['Real datasets','Compare three models on Iris and Wine.',4],['3D K-Means','Rotate clusters and step through updates.',7],['Genetic timetabling','Evolve exam slots and check feasibility.',0],['Scaling study','Compare search effort across four grid sizes.',8],['Courier robot','Train a Q-learning agent and replay its policy.',9],['Bilingual viva','Switch between English and Roman Urdu.',-1],['PDF reports','Open a lab and export its current results using the button at the bottom.',1]];
+ page.innerHTML='<p>Choose an experiment. You can work offline. Switching experiments resets their inputs, so download any results you want to keep first.</p><div class="desk5">'+entries.map(([n,d,i],j)=>`<button onclick="${i<0?'Plus.show(2)':'Plus.advanced('+i+')'}"><b>${String(j+1).padStart(2,'0')}</b>${n}<small>${d}</small></button>`).join('')+'</div>'
+}
+const urdu5=[
+['Expert system mein facts par rules kaun lagata hai?','Inference engine','Knowledge base','User interface','Knowledge base facts aur rules rakhta hai. Inference engine un se nateeja nikalta hai.'],
+['Agar baarish se zameen geeli hoti hai aur zameen geeli hai, kya baarish lazmi hui?','Nahin, koi aur wajah ho sakti hai','Haan, modus ponens ke mutabiq','Haan, contradiction ki wajah se','Paani pipe se bhi aa sakta hai. Nateeje se wajah ka yaqeen nahin hota.'],
+['Ek seedhi road 18 minute aur paanch roads ka rasta 12 minute leta hai. Pehla rasta kab behtar hai?','Jab sab se kam roads chahiye hon','Jab sab se kam waqt chahiye ho','Jab waqt ki kul lagat kam karni ho','BFS har road ko ek qadam ginta hai.'],
+['A* mein g = 7 aur h = 4 hain. f kitna hai?','11','3','28','Ab tak ki lagat aur baqi raste ka andaza jama karein.'],
+['MIN par alpha 5 hai aur pehle child ka score 3 hai. Kya kar sakte hain?','Baqi branches chhor dein','5 ko asal minimum maan lein','Har agla score 3 se bara maan lein','MIN zyada se zyada 3 de sakta hai. MAX ke paas pehle hi 5 hai.'],
+['ELIZA hamdard kyun lagti hai?','Alfaaz ka pattern dekh kar tayyar jawab deti hai','Woh jazbaat samajhti hai','Har jawab ke baad naye weights seekhti hai','Jumlay ka hissa dobara sawal mein lagana jazbaat samajhne ka saboot nahin.'],
+['Training accuracy 99% aur validation 61% ho to kya jaanchein?','Overfitting ya data mein farq','Har naye data par kamyabi','Bilkul sahi decision boundary','Data ki taqseem aur dono learning curves ko dekhein.'],
+['(1,0) aur (0,2) ki cosine similarity kitni hai?','0','1','2','Dot product zero hai aur dono vectors ki lambai zero se zyada hai.'],
+['20 asal positive cases mein se 8 reh gaye. Recall kitna hai?','60%','40%','80%','12 cases milay. 12 ko 20 se taqseem karne par 60% aata hai.']
+];
+function real5(which,seed,noise){
+ let rand=rng4(seed),rows=realRows5[which],train=[],test=[];
+ for(let c=0;c<3;c++){
+ let a=rows.filter(x=>x[2]===c).map(x=>[rand(),x]).sort((a,b)=>a[0]-b[0]);
+ a.forEach(([,r],i)=>{let [x,y]=r,evalRow=i<Math.round(a.length/3);
+ let label=+(c===2);
+ (evalRow?test:train).push([which?x/3-1:x/3.5-1,which?y/7-1:y/1.3-1,evalRow||rand()>=noise?label:1-label])})
+ }
+ let caption=which?'UCI Wine · 178 measurements · class 2 vs other cultivars (zero-based). Horizontal axis: flavanoids. Vertical axis: color intensity.':'Fisher’s Iris · 150 observations · virginica vs other species. Horizontal axis: petal length. Vertical axis: petal width, both in cm.';
+ return [train,test,caption+' Source: scikit-learn bundled datasets. Stratified split. CSV coordinates are scaled.']
+}
+function cf5(source,ruleText,target){
+ const facts=new Map(),rules=new Map(),memo=new Map(),trace=[],active=new Set();
+ const key=s=>{s=s.trim();if(!/^[A-Za-z]\w{0,32}$/.test(s))throw Error('Use short names starting with a letter.');return s};
+ const weight=s=>{if(!s||!s.trim()||!Number.isFinite(+s)||Math.abs(+s)>1)throw Error('Certainty must be between −1 and 1.');return +s};
+ for(let l of source.split('\n').filter(l=>l.trim())){
+ let p=l.split('=');if(p.length!==2)throw Error('Write each fact as name = score.');let x=key(p[0]);if(facts.has(x))throw Error('Duplicate fact '+x);facts.set(x,weight(p[1]))}
+ for(let l of ruleText.split('\n').filter(l=>l.trim())){
+ let m=l.match(/^(.+?)\s*->\s*(\w+)\s*@\s*(.+)$/);if(!m)throw Error('Each rule needs inputs -> conclusion @ weight.');
+ let output=key(m[2]);if(!rules.has(output))rules.set(output,[]);
+ rules.get(output).push([m[1].split('&').map(key),weight(m[3])])
+ }
+ function solve(x){
+ if(active.has(x))throw Error('Cycle at '+x+'. Use acyclic rules.');
+ if(memo.has(x))return memo.get(x);
+ active.add(x);let pos=0,neg=0;
+ function add(c){if(c>=0)pos+=c*(1-pos);else neg+=-c*(1-neg)}
+ if(facts.has(x)){add(facts.get(x));trace.push([x,'Observed',facts.get(x).toFixed(3)])}
+ if(!facts.has(x)&&!rules.has(x))trace.push([x,'Unknown','0']);
+ for(let [inputs,w] of rules.get(x)||[]){
+ let c=w*Math.max(0,Math.min(...inputs.map(solve)));add(c);
+ trace.push([x,inputs.join(' & ')+' × '+w,c.toFixed(3)])
+ }
+ if(Math.min(pos,neg)===1)throw Error('Conflicting conclusive evidence for '+x+'. Reduce a weight.');
+ let v=(pos-neg)/(1-Math.min(pos,neg));active.delete(x);memo.set(x,v);return v
+ }
+ let value=solve(key(target));return {value,trace}
+}
+function expert5(root){
+ root.innerHTML=`<p>Should the campus dispatch another shuttle? Edit the observations and rules to see how support and opposing evidence combine.</p><div class="cols4"><div><label>Facts · one per line<textarea id="facts5" rows="5" maxlength="1000">crowd = 0.9
+event = 0.8
+rain = 0.6
+backup = 0.3</textarea></label><label>Rules · premise &amp; premise → goal<textarea id="rules5" maxlength="2200" rows="6">crowd & event -> surge @ 0.9
+surge -> dispatch @ 0.85
+rain -> dispatch @ 0.5
+backup -> dispatch @ -0.7</textarea></label><label>Goal<input id="goal5" value="dispatch"></label><div class="studyFoot"><button class="ink" id="evaluate5">Trace evidence</button><button id="oppose5">Full backup</button></div></div><div id="cfOut5"></div></div><details><summary>How certainty works</summary><p>Each rule contributes the nonnegative part of the weakest premise times its signed weight. Unknown facts contribute zero. For each sign, merge magnitudes with a + b − ab. Combine support P and opposition N as (P − N)/(1 − min(P,N)). Scores are heuristic judgments, not probabilities. Duplicate or correlated cues can exaggerate confidence. The illustrative decision threshold is 0.50.</p></details>`;
+ let out=get('cfOut5');
+ function run(){try{
+ let {value,trace}=cf5(get('facts5').value,get('rules5').value,get('goal5').value);
+ out.innerHTML=`<div class="metric5">${value.toFixed(3)}<small>${value>=.5?'Supported at threshold 0.50':value<0?'Evidence weighs against the goal':'Insufficient support at 0.50'}</small></div>`+tab4(['Conclusion','Source','Contribution'],trace)+note4('For a rule to fire, every input must have positive support. Follow the chain from observations to the goal.')
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}}
+ root.oninput=()=>out.textContent='Trace again to update.';get('evaluate5').onclick=run;get('oppose5').onclick=()=>{const facts=get('facts5'),line=/^[^\S\r\n]*backup[^\S\r\n]*=.*$/m;
+ facts.value=line.test(facts.value)?facts.value.replace(line,'backup = 1'):facts.value.trimEnd()+'\nbackup = 1';run()};run()
+}
+function semanticPath5(src,node,prop){
+ let items=new Map(),ids=s=>/^[a-zA-Z][\w-]{0,18}$/.test(s);
+ for(let l of src.split('\n').filter(x=>x.trim())){
+ let [name,parent,...pairs]=l.trim().split(/\s+/);
+ if(!ids(name)||!(parent==='-'||ids(parent))||items.has(name))throw Error('Use unique names and a parent or - per line.');
+ let props=new Map();for(let p of pairs){let [k,v,...extra]=p.split('=');if(!ids(k)||!v||extra.length||props.has(k))throw Error('Use one key=value per property.');props.set(k,v)}
+ items.set(name,{parent,props})
+ }
+ if(!items.size||items.size>20)throw Error('Enter 1–20 classes.');
+ function path(x){let chain=[];while(x!=='-'){if(!items.has(x))throw Error('Unknown class '+x);if(chain.includes(x))throw Error('Inheritance cycle through '+x);chain.push(x);x=items.get(x).parent}return chain}
+ for(let n of items.keys())path(n);
+ let chain=path(node),values=chain.filter(n=>items.get(n).props.has(prop)).map(n=>[n,items.get(n).props.get(prop)]);
+ return {chain,values}
+}
+function semantic5(root){
+ root.innerHTML=`<p>Look up an attribute through a chain of “is a” links. The nearest definition wins. A dash marks the root.</p><div class="cols4"><div><label>Class, parent and properties separated by spaces<textarea id="classes5" rows="8" maxlength="1300">Facility - access=public power=yes
+Library Facility quiet=yes
+Archive Library access=restricted
+ReadingRoom Library
+Lab Facility access=card
+Robotics Lab night=yes</textarea></label><div class="fields4"><label>Class<input id="node5" value="Archive"></label><label>Property<input id="prop5" value="access"></label></div><div class="studyFoot"><button id="look5" class="ink">Find property</button><button id="inherit5">Try ReadingRoom</button></div></div><div id="path5"></div></div>`;
+ let out=get('path5');
+ function run(){try{let prop=get('prop5').value.trim(),{chain,values}=semanticPath5(get('classes5').value,get('node5').value.trim(),prop);
+ out.innerHTML='<div class="metric5">'+safe4(prop)+' = '+safe4(values[0]?.[1]??'unknown')+'<small>'+(!values.length?'No definition on this path':values[0][0]===chain[0]?'Local definition':'Inherited from '+safe4(values[0][0]))+'</small></div>'+chain.map((n,i)=>{let a=values.find(x=>x[0]===n);return (i?'<center>↑ is a</center>':'')+'<div class="route5"><b>'+safe4(n)+'</b> · '+(!a?'No local value':safe4(a[1])+(a===values[0]?' · selected':' · overridden'))+'</div>'}).join('')+note4('Only one parent is allowed per class. An unknown value is different from a false value.')
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}}
+ root.oninput=()=>out.textContent='Run the lookup again.';get('look5').onclick=run;get('inherit5').onclick=()=>{get('node5').value='ReadingRoom';get('prop5').value='access';run()};run()
+}
+function proof5(parts,query){
+ let pool=new Map(),records=[],flip=x=>x.startsWith('¬')?x.slice(1):'¬'+x;
+ function add(lits,why,parents=[]){
+ let a=[...new Set(lits)].sort();if(a.some(v=>a.includes(flip(v))))return null;
+ let key=a.join('|');if(pool.has(key))return pool.get(key);
+ let c={lits:a,why,parents,id:records.length+1};records.push(c);pool.set(key,c);return c
+ }
+ let all=new Set();
+ [...parts,query].forEach((s,i)=>{
+ let keys=new Set(),fn=parse4(s,keys),vs=[...keys];if(vs.length>8)throw Error('Use up to eight variables.');
+ vs.forEach(x=>all.add(x));
+ for(let m=0;m<2**vs.length;m++){
+ let v=Object.create(null);vs.forEach((x,j)=>v[x]=!!(m>>j&1));
+ if(fn(v)===(i===parts.length))add(vs.map(x=>v[x]?'¬'+x:x),i===parts.length?'Negated query':'S'+(i+1))
+ }});
+ let ops=0;
+ function done(empty){
+ let used=new Set();function need(c){if(used.has(c))return;used.add(c);c.parents.forEach(need)}
+ if(empty)need(empty);
+ return {entailed:!!empty,lines:empty?records.filter(r=>used.has(r)):records.slice(0,16),total:records.length}
+ }
+ for(let x of all){
+ let pos=[],neg=[];for(let [key,c] of pool){
+ if(c.lits.includes(x)){pos.push(c);pool.delete(key)}else if(c.lits.includes(flip(x))){neg.push(c);pool.delete(key)}}
+ for(let a of pos)for(let b of neg){
+ if(++ops>60000)return {limited:true};
+ let r=add([...a.lits.filter(y=>y!==x),...b.lits.filter(y=>y!==flip(x))],'C'+a.id+' + C'+b.id+' on '+x,[a,b]);
+ if(r&&!r.lits.length)return done(r)
+ }}
+ return done(null)
+}
+function resolutionPanel5(parts,q){
+ let r=proof5(parts,q);if(r.limited)return note4('Resolution stopped at the safety limit of 60,000 clause pairs. Use the complete truth table above.');
+ return '<h3>Resolution proof</h3>'+note4(r.entailed?'Derived □, the empty clause. The premises and negated query are inconsistent. Only clauses used in this derivation are shown.':'No empty clause. The query has a counterexample above. Showing up to 16 clauses.')+'<div class="proof5"><ol>'+r.lines.map(c=>'<li><b>C'+c.id+' &nbsp; '+safe4(c.lits.join(' ∨ ')||'□')+'</b> · '+safe4(c.why)+'</li>').join('')+'</ol></div><details><summary>Why this works</summary><p>For each premise and negated query, exclude each falsifying row by a clause false only on that row. Eliminate a variable by resolving every positive occurrence against every negative occurrence, dropping tautologies. If A ∨ x and B ∨ ¬x hold, then A ∨ B must hold. When no contradiction remains, a satisfying assignment can be extended in reverse elimination order since the resolvents prevent incompatible demands on x.</p></details>'
+}
+function ga5(adj,k,rate,gens,seed){
+ let rand=rng4(seed),slot=()=>1+Math.floor(rand()*k),cost=x=>adj.reduce((n,js,i)=>n+js.filter(j=>j>i&&x[i]===x[j]).length,0);
+ let pop=Array.from({length:48},()=>adj.map(slot)),history=[];
+ for(let g=0;g<=gens;g++){
+ let rank=pop.map(x=>({x,c:cost(x)})).sort((a,b)=>a.c-b.c);
+ history.push([g,rank[0].c,(rank.reduce((n,a)=>n+a.c,0)/rank.length).toFixed(2)]);
+ if(g===gens)return {best:rank[0],history};
+ let select=()=>Math.min(...Array.from({length:3},()=>Math.floor(rand()*48)));
+ pop=rank.slice(0,2).map(a=>a.x);
+ while(pop.length<48){let a=rank[select()].x,b=rank[select()].x,cut=1+Math.floor(rand()*(a.length-1));
+ pop.push(a.map((v,j)=>rand()<rate?slot():j<cut?v:b[j]))}
+ }
+}
+function evolve5(){
+ let out=get('result4');
+ try{
+ let k=number4('slots4'),{adj,courses,ok}=solver4(get('list4').value,k),{best,history}=ga5(adj,k,number4('mutation5')/100,number4('generation5'),number4('gaSeed'));
+ let peak=Math.max(1,...history.map(r=>+r[2]));
+ let lines=[1,2].map((i,j)=>`<polyline stroke="${j?'#ce7b3b':'#16745f'}" stroke-width="3" fill="none" points="${history.map(r=>[12+376*r[0]/(history.length-1),103-89*r[i]/peak].join(',')).join(' ')}"/>`).join('');
+ out.innerHTML=note4('<b>'+best.c+' unresolved conflicts</b><br>'+(!best.c?'Feasible schedule found.':ok?'The exact solver found a solution. Try another seed or mutation rate.':'The exact solver proves these slots are insufficient.'),!!best.c)+`<svg viewBox="0 0 400 114" role="img" aria-label="Conflict counts over generations"><path d="M12 9V103H390" stroke="#88a8a0" fill="none"/>${lines}</svg><small>Generation 0 → ${history.length-1} · best in green, mean in orange · scale 0 to ${peak.toFixed(1)} conflicts</small>`+tab4(['Course','Candidate slot','Clashes'],courses.map((n,i)=>[n,best.x[i],adj[i].filter(j=>best.x[i]===best.x[j]).map(j=>courses[j]).join(', ')||'None']))+'<details><summary>Evolution log</summary>'+tab4(['Generation','Best','Mean'],history)+'</details>'+note4('48 schedules per generation. Keep two elites, select parents by three-way tournaments, cross at one point and mutate each gene independently. The fitness objective is to minimize conflicts. Only exact search establishes infeasibility.')
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}
+}
+function centers5(data,centers){
+ let groups=centers.map(()=>[]),sse=0;
+ let labels=data.map(p=>{
+ let d=centers.map(c=>c.reduce((s,v,j)=>s+(v-p[j])**2,0)),min=Math.min(...d),j=d.indexOf(min);groups[j].push(p);sse+=min;return j});
+ let next=groups.map((g,i)=>g.length?[0,1,2].map(j=>g.reduce((s,p)=>s+p[j],0)/g.length):centers[i]);
+ return {labels,sse,next,counts:groups.map(g=>g.length)}
+}
+function cluster5(root){
+ root.innerHTML=`<p>Group 90 simulated campus buildings by normalized power, water and network usage. Drag the 3D plot or use the arrow keys to rotate.</p><div class="cols4"><div><canvas tabindex="0" class="surface5" id="cloud5" width="620" height="565" aria-label="Three-dimensional feature space"></canvas><small>Diamonds are centroids. Thin lines connect each point to its nearest centroid.</small></div><div><div class="fields4">${choose4('k5','Clusters',[2,3,4,5,6],1)}${field4('seedK5','Initial seed',0,99999,1)}</div><div class="studyFoot"><button id="stepK5">Step</button><button class="ink" id="runK5">Play</button><button id="resetK5">Reset</button></div><div id="kResult"></div></div></div><p>Each step assigns points to their nearest center and moves each nonempty center to its group mean. For a fixed group of size n, the squared error at c equals the error at its mean plus n‖c − mean‖². Neither update increases error. Different seeds can reach different local optima.</p>`;
+ const points=[],rand=rng4(7),cv=get('cloud5'),g=cv.getContext('2d'),palette=['#b9f789','#ffaf7f','#77dbff','#f7b9e9','#ffe681','#cec5ff'];
+ for(let i=0;i<90;i++)points.push([[.21,.65,.28],[.73,.27,.29],[.65,.76,.76]][i%3].map(v=>v+(rand()-.5)*.41));
+ let centers,stats,hist,a=.61,p=.44,drag;
+ function project(pt){let [x,y,z]=pt.map(v=>v-.5),d=x*Math.sin(a)+y*Math.cos(a);return [310+310*(x*Math.cos(a)-y*Math.sin(a)),270+310*(d*Math.sin(p)-z*Math.cos(p)),d*Math.cos(p)+z*Math.sin(p)]}
+ function path(u,v,c){g.beginPath();g.moveTo(...project(u).slice(0,2));g.lineTo(...project(v).slice(0,2));g.strokeStyle=c;g.stroke()}
+ function draw(){
+ g.clearRect(0,0,620,565);if(!stats)return;g.font='bold 17px system-ui';g.fillStyle='#dcfff1';g.textAlign='center';
+ for(let i=0;i<=5;i++){path([i/5,0,0],[i/5,1,0],'#37605c');path([0,i/5,0],[1,i/5,0],'#37605c')}
+ ;['Power','Water','Network'].forEach((n,i)=>{let v=[0,0,0];v[i]=1;path([0,0,0],v,'#e8fff1');let [x,y]=project(v);g.fillText(n,x,y+(i===2?-9:23))});
+ points.forEach((v,i)=>path(v,centers[stats.labels[i]],palette[stats.labels[i]]+'58'));
+ points.map((v,i)=>[...project(v),stats.labels[i]]).sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,j])=>{g.beginPath();g.arc(x,y,6+z*1.5,0,7);g.fillStyle=palette[j];g.fill()});
+ centers.forEach((v,i)=>{let [x,y]=project(v);g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=palette[i];g.fillRect(-9,-9,18,18);g.strokeStyle='white';g.lineWidth=3;g.strokeRect(-9,-9,18,18);g.restore()})
+ }
+ function stopK(){clearInterval(loop5);loop5=0;get('runK5').textContent='Play'}
+ function paint(){
+ stats=centers5(points,centers);hist.push(stats.sse);
+ let done=centers.every((c,i)=>c.every((v,j)=>Math.abs(v-stats.next[i][j])<1e-9));
+ if(done)stopK();get('runK5').disabled=get('stepK5').disabled=done;
+ get('kResult').innerHTML='<div class="metric5">SSE '+stats.sse.toFixed(4)+'<small>Step '+(hist.length-1)+(done?' · converged':'')+'</small></div>'+tab4(['Group','Count','Center'],centers.map((c,i)=>[i+1,stats.counts[i],c.map(x=>x.toFixed(2)).join(', ')]))+'<small>Squared error history · '+hist.map(x=>x.toFixed(3)).join(' → ')+'</small>';draw()
+ }
+ function step(){centers=stats.next;paint()}
+ function init(){stopK();try{let r=rng4(number4('seedK5'));centers=points.map(p=>[r(),p]).sort((a,b)=>a[0]-b[0]).slice(0,+get('k5').value).map(x=>x[1]);hist=[];paint();setReportReady5(true)}catch(e){centers=stats=drag=null;hist=[];draw();setReportReady5(false);get('kResult').textContent=e.message;get('runK5').disabled=get('stepK5').disabled=true}}
+ get('stepK5').onclick=()=>{stopK();step()};get('runK5').onclick=()=>{if(loop5)return stopK();loop5=setInterval(step,600);get('runK5').textContent='Pause'};get('resetK5').onclick=get('k5').onchange=get('seedK5').oninput=init;
+ cv.onpointerdown=e=>{drag=[a,p,e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(drag){a=drag[0]+(e.clientX-drag[2])*.016;p=Math.max(.08,Math.min(1.35,drag[1]+(e.clientY-drag[3])*.012));draw()}};
+ cv.onpointerup=cv.onpointercancel=()=>drag=null;cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();a+=e.key==='ArrowRight'?.13:e.key==='ArrowLeft'?-.13:0;p=Math.max(.08,Math.min(1.35,p+(e.key==='ArrowUp'?.09:e.key==='ArrowDown'?-.09:0)));draw()}};init()
+}
+function map5(n,seed){
+ let r=rng4(seed),a=Array.from({length:n*n},(_,i)=>r()<.18?-1:r()<.25?5:1);
+ for(let i=0;i<n;i++){if(a[i]<0)a[i]=1;if(a[(i+1)*n-1]<0)a[(i+1)*n-1]=1}
+ return a
+}
+function gridSearch5(a,n,kind){
+ let d=Array(a.length).fill(Infinity),done=new Set(),queue=[],cmp=0,peak=0,order=0;
+ const lt=(x,y)=>{cmp++;return x.f<y.f||x.f===y.f&&(x.h<y.h||x.h===y.h&&x.id<y.id)};
+ function push(u,g){
+ let h=kind===2?0:2*(n-1)-u%n-Math.floor(u/n),el={u,g,h,f:g+h,id:order++};let i=queue.length;queue.push(el);peak=Math.max(peak,i+1);
+ if(kind!==1)while(i){let j=(i-1)>>1;if(!lt(el,queue[j]))break;queue[i]=queue[j];i=j;queue[i]=el}
+ }
+ function pop(){
+ if(kind===1){let k=0;for(let j=1;j<queue.length;j++)if(lt(queue[j],queue[k]))k=j;return queue.splice(k,1)[0]}
+ let root=queue[0],last=queue.pop();if(!queue.length)return root;let i=0;
+ while(2*i+1<queue.length){let j=2*i+1;if(j+1<queue.length&&lt(queue[j+1],queue[j]))j++;if(!lt(queue[j],last))break;queue[i]=queue[j];i=j}queue[i]=last;return root
+ }
+ d[0]=0;push(0,0);
+ while(queue.length){
+ let {u,g}=pop();if(done.has(u)||d[u]!==g)continue;done.add(u);
+ if(u===a.length-1)break;
+ for(let v of [u+1,u+n,u-1,u-n]){
+ if(a[v]>0&&Math.abs(v%n-u%n)<=1&&!done.has(v)&&g+a[v]<d[v]){d[v]=g+a[v];push(v,d[v])}
+ }}
+ return [done.size,cmp,peak,d.at(-1)]
+}
+function scaling5(root){
+ root.innerHTML=`<p>What happens when the campus grid doubles in width? Compare A* using two priority queues with uniform-cost search (UCS). Every method gets the same seeded terrain.</p><div class="fields4">${field4('scSeed','Seed',0,999999,205)}${choose4('scRuns','Maps per size',[3,10,20],1)}<button class="ink" id="scGo">Run study</button></div><div id="scOut"></div><details><summary>Complexity and assumptions</summary><p>Four-direction travel costs 1 or 5. The top and right edges are kept passable. Manhattan distance changes by at most one per move, so it is consistent. A* and UCS can settle nodes once. Ties favor smaller h, then insertion order.</p><p>With frontier size F, a heap insertion or removal costs O(log(F+1)). A list removal scans O(F) entries. With lazy duplicate entries, at most E+1 queue insertions occur because each outgoing edge is examined once from its settled vertex. Hence O((V+E) log(E+2)) time for the heap and O(V+E²) for this list. Timings include setup and depend on the browser. Comparisons count priority comparisons only.</p></details>`;
+ function run(){
+ let out=get('scOut');try{
+ let seed=number4('scSeed'),n=+get('scRuns').value,rows=[],summary=[],labels=['A* heap','A* list','UCS heap'],sizes=[8,16,32,64],plot=[[],[],[]];
+ for(let size of sizes){
+ let samples=[[],[],[]];
+ for(let i=0;i<n;i++){
+ let a=map5(size,seed+i),cost;
+ for(let j=0;j<3;j++){
+ let start=performance.now(),m=gridSearch5(a,size,j),ms=performance.now()-start;
+ if(j&&cost!==m[3])throw Error('Search algorithms disagree on cost.');cost=m[3];
+ samples[j].push([...m,ms]);rows.push([size,seed+i,labels[j],...m,ms.toFixed(4)])
+ }}
+ samples.forEach((s,j)=>{
+ let metric=k=>stats4(s.map(r=>r[k])),[avg,sd]=metric(0);
+ plot[j].push(metric(1)[0]);
+ summary.push([size+'²',labels[j],avg.toFixed(1)+' ± '+sd.toFixed(1),Math.round(metric(1)[0]),metric(2)[0].toFixed(1),metric(4)[0].toFixed(3)])
+ })}
+ let max=Math.max(...plot.flat()),col=['#186a58','#d27939','#5147a4'];
+ out.innerHTML=`<div class="metric5">${n*4} maps · ${rows.length} runs<small>All three methods agreed on path cost. Each number below is a sample mean. Visits include sample standard deviation.</small></div><svg viewBox="0 0 600 200" aria-label="Mean frontier comparisons"><path d="M63 14V165H558" fill="none" stroke="#729c89"/><text x="2" y="23" font-size="14">${Math.round(max)}</text><text x="36" y="166">0</text>${sizes.map((x,i)=>'<text x="'+(72+i*155)+'" y="188" text-anchor="middle">'+x+'²</text>').join('')}${plot.map((s,j)=>'<polyline stroke="'+col[j]+'" stroke-width="3" fill="none" points="'+s.map((v,i)=>[72+i*155,165-146*v/max].join(',')).join(' ')+'"/>'+s.map((v,i)=>'<circle cx="'+(72+i*155)+'" cy="'+(165-146*v/max)+'" r="4" fill="'+col[j]+'"/>').join('')).join('')}</svg><small>Mean comparisons · ${labels.map((x,i)=>'<b style="color:'+col[i]+'">'+x+'</b>').join(' / ')}</small>`+tab4(['Grid','Strategy','Visits ± SD','Comparisons','Peak queue','ms'],summary)+'<button id="scaleCSV">Download raw CSV</button>';
+ get('scaleCSV').onclick=()=>csv4('scaling',[['width','seed','method','visits','comparisons','peak','cost','ms'],...rows])
+ setReportReady5(true)}catch(e){setReportReady5(false);out.innerHTML=note4(safe4(e.message),true)}}
+ get('scGo').onclick=run;root.oninput=()=>get('scOut').textContent='Run again to apply settings.';run()
+}
+function learner5(map,cost,seed){
+ const rand=rng4(seed),Q=map.map(()=>new Map()),actions=map.map((_,i)=>neighborsAI(i,map)),price=v=>map[v]?cost:1;
+ let episodes=0,hits=0;
+ function best(u){return actions[u].reduce((a,b)=>(Q[u].get(b)||0)>(Q[u].get(a)||0)?b:a)}
+ function train(n,eps){
+ for(let i=0;i<n;i++){
+ let u=S;episodes++;
+ for(let j=0;j<180&&u!==G&&actions[u].length;j++){
+ let ns=actions[u],v=rand()<eps?ns[Math.floor(rand()*ns.length)]:best(u);
+ let old=Q[u].get(v)||0,next=v===G?0:Q[v].get(best(v))||0;
+ Q[u].set(v,old+.35*(-price(v)+next-old));u=v
+ }
+ if(u===G)hits++
+ }}
+ function policy(){
+ let p=[S],cost=0,reason='Dead end';
+ while(p.at(-1)!==G&&actions[p.at(-1)].length){
+ let v=best(p.at(-1)),repeat=p.includes(v);p.push(v);cost+=price(v);
+ if(repeat){reason='Loop detected';break}
+ }
+ return {p,cost,reason:p.at(-1)===G?'Delivered':reason,episodes,hits}
+ }
+ return {train,policy,Q}
+}
+function robot5(root){
+ let map=cells.slice(),cost=delayCost;
+ root.innerHTML=`<p>Deliver a book from the library (L) to the AI lab (G). The robot learns on a copy of the campus courier grid. Tap a tile to cycle between a path, a delay and a wall. A change resets training.</p><div class="cols4"><div><canvas id="bot5" class="surface5 robot5" width="630" height="490" aria-label="Robot training map"></canvas><small>Gold cells cost ${cost} · regular cells cost 1 · dark cells are closed. The blue trail shows the learned policy.</small><div class="studyFoot"><button id="watch5">Replay policy</button><button id="reset5">Reset learning</button><button id="restore5">Restore grid</button></div></div><div><div class="fields4">${choose4('eps5','Exploration %',[0,10,20,40,80],2)}<button id="learn5" class="ink">Train 500</button><button id="small5">Train 10</button></div><div id="botStats"></div></div></div><details><summary>Q-learning update</summary><p>Q(s,a) ← Q(s,a) + 0.35[r + max Q(s′,·) − Q(s,a)]. Reward is the negative entry cost. Terminal future value is zero. The discount is 1 for this episodic task. Each episode stops after 180 moves or at the goal. Ties follow the fixed neighbor order. The greedy replay stops on the first repeated cell. A finite training run cannot certify optimality, so compare with UCS.</p></details>`;
+ let cv=get('bot5'),g=cv.getContext('2d'),agent,r,ref,progress=0;
+ function draw(){
+ g.clearRect(0,0,630,490);
+ function xy(v){return [35+70*(v%9),35+70*Math.floor(v/9)]}
+ map.forEach((v,i)=>{let [x,y]=xy(i);g.fillStyle=i===S||i===G?'#cbfa89':v===-1?'#071f26':v?'#ffc879':'#286059';g.beginPath();g.roundRect(x-32,y-32,64,64,9);g.fill();g.fillStyle='#123940';g.textAlign='center';g.font='bold 23px system-ui';g.fillText(i===S?'L':i===G?'G':v>0?cost:'',x,y+7)});
+ let i=Math.floor(progress),u=progress-i,[x,y]=xy(r.p[i]),[a,b]=xy(r.p[i+1]??r.p[i]);x+=(a-x)*u;y+=(b-y)*u;
+ g.strokeStyle='#76e6ff';g.lineWidth=6;g.beginPath();r.p.slice(0,i+1).forEach(v=>g.lineTo(...xy(v)));g.lineTo(x,y);g.stroke();
+ g.save();g.translate(x,y-3*Math.sin(u*Math.PI));g.fillStyle='#091d30';g.fillRect(-20,14,12,12);g.fillRect(8,14,12,12);g.fillStyle='#e0faff';g.beginPath();g.roundRect(-25,-18,50,39,12);g.fill();g.fillStyle='#123843';g.fillRect(-20,-11,40,20);g.fillStyle='#aafa7e';g.fillRect(-12,-6,6,9);g.fillRect(6,-6,6,9);g.fillRect(-2,-27,4,9);g.fillRect(-5,-30,10,6);g.restore()
+ }
+ function halt(){clearInterval(loop5);loop5=0;get('watch5').textContent='Replay policy'}
+ function display(){
+ r=agent.policy();progress=0;draw();
+ get('botStats').innerHTML=`<div class="metric5">${r.episodes} episodes<small>${r.hits} training deliveries · ${r.reason}</small></div>`+note4('Greedy policy cost · '+(r.reason==='Delivered'?r.cost:'Unfinished')+'<br>Optimal cost (UCS) · '+(isFinite(ref.cost)?ref.cost:'No route')+'<br>'+(!isFinite(ref.cost)?'Reopen a path to the goal.':r.reason!=='Delivered'?'Train more or increase exploration.':r.cost===ref.cost?'Matches the minimum cost.':'Extra cost · '+(r.cost-ref.cost)))+tab4(['From library','Q value'],neighborsAI(S,map).map(v=>[[1,-9,9,-1].includes(v-S)?({1:'East','-9':'North',9:'South','-1':'West'})[v-S]:'', (agent.Q[S].get(v)||0).toFixed(3)]));
+ get('watch5').disabled=r.p.length<2
+ }
+ function reset(){halt();batches=[];get('botStats').dataset.batches='';setReportReady5(false);ref=solveCity(map,cost,2);agent=learner5(map,cost,205);display()}
+ function play(){
+ if(loop5){halt();return}
+ if(r.p.length<2)return;
+ progress=0;let t=performance.now();get('watch5').textContent='Stop';
+ loop5=setInterval(()=>{progress=Math.min((performance.now()-t)/340,r.p.length-1);draw();if(progress===r.p.length-1)halt()},25)
+ }
+ let batches=[];
+ function learn(n){halt();let rate=+get('eps5').value;agent.train(n,rate/100);
+ if(batches.at(-1)?.rate===rate)batches.at(-1).count+=n;else batches.push({count:n,rate});
+ get('botStats').dataset.batches=batches.map(b=>b.count+' episodes at '+b.rate+'%').join(', ');
+ display();setReportReady5(true);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play()}
+ get('watch5').onclick=play;get('learn5').onclick=()=>learn(500);get('small5').onclick=()=>learn(10);get('reset5').onclick=reset;get('restore5').onclick=()=>{map=cells.slice();reset()};
+ cv.onclick=e=>{let rect=cv.getBoundingClientRect(),i=Math.floor((e.clientX-rect.left)/rect.width*9)+9*Math.floor((e.clientY-rect.top)/rect.height*7);if(i<0||i>=63||i===S||i===G)return;map[i]=map[i]===0?1:map[i]===1?-1:0;reset()};reset()
+}
+function pdfBytes5(images){
+ let data='%PDF-1.4\n',offsets=[0];
+ function obj(n,body){offsets[n]=data.length;data+=n+' 0 obj\n'+body+'\nendobj\n'}
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>');
+ images.forEach((jpg,i)=>{
+ let id=3+i*3,op='q 595 0 0 842 0 0 cm /Sheet Do Q';
+ obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Sheet '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
+ obj(id+1,'<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');
+ obj(id+2,'<< /Length '+op.length+' >>\nstream\n'+op+'\nendstream')
+ });
+ let start=data.length;data+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+ return Uint8Array.from(data,x=>x.charCodeAt(0))
+}
+function report5(i){
+ if(get('work4').dataset.ready!=='true')return;
+ let root=get('work4'),c=document.createElement('canvas');c.width=1190;c.height=1684;
+ let g=c.getContext('2d'),y,pages=[],stamp=new Date().toLocaleString('en-GB');
+ function label(t,x,b,size,ink='#113a36',weight=500){
+ g.font=weight+' '+size+'px Arial,sans-serif';g.fillStyle=ink;g.fillText(t,x,b,1020)
+ }
+ function begin(){
+ g.fillStyle='white';g.fillRect(0,0,1190,1684);g.fillStyle='#103b36';g.fillRect(0,0,1190,205);label('NEUROVERSE AI     /     CS 205                                         EXPERIMENT REPORT',76,62,23,'#c9fa95',700);
+ label(labNames[i],76,143,57,'white',700);
+ label((state.name||'Student experiment')+'     ·     '+stamp,76,258,24);
+ g.fillStyle='#ceddd6';g.fillRect(76,1572,1038,2);label('CASPAM     /     BS Artificial Intelligence',76,1621,21);label(String(pages.length+1).padStart(2,'0'),1050,1621,22);y=303
+ }
+ function finish(){pages.push(atob(c.toDataURL('image/jpeg',.91).split(',')[1]))}
+ function fit(h){if(y+h>1535){finish();begin()}}
+ function heading(t){fit(105);g.fillStyle='#eaf4e9';g.fillRect(76,y,1038,54);label(t,94,y+36,25,'#17554c',700);y+=74}
+ function para(txt){
+ for(let raw of txt.split('\n')){
+ let line='';g.font='500 24px Arial,sans-serif';
+ for(let word of raw.trim().split(/\s+/).flatMap(x=>x.match(/.{1,60}/gu)||[])){
+ if(g.measureText(line+' '+word).width>1010){fit(38);label(line,86,y+24,24);y+=35;line=''}
+ line+=(line?' ':'')+word}
+ if(line){fit(38);label(line,86,y+24,24);y+=37}
+ }}
+ begin();heading('01     /     Setup');
+ para(root.querySelector('p')?.innerText||'');
+ let fields=Array.from(root.querySelectorAll('label')).map(l=>{let v=l.querySelector('input,select,textarea');return v?l.firstChild.textContent.trim()+'   ·   '+v.value:''}).filter(Boolean);
+ if(i===2)fields=['Search depth used for last AI move · '+get('tree4').dataset.depth];
+ if(i===9)fields=['Exploration by training batch · '+get('botStats').dataset.batches];
+ if(fields.length)para(fields.join('\n'));
+ y+=14;heading('02     /     Observations');
+ let result=get(['result4','results4','tree4','answer4','models4','cfOut5','path5','kResult','scOut','botStats'][i]);
+ let clone=result.cloneNode(true);
+ clone.querySelectorAll('button,details,table,svg,canvas,.plots4').forEach(x=>x.remove());
+ clone.querySelectorAll('small,b,strong').forEach(x=>x.prepend(' '));
+ clone.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));
+ clone.querySelectorAll('div,small,li,h3,p').forEach(x=>x.append('\n'));
+ para(clone.textContent.trim());
+ for(let table of result.querySelectorAll('table')){
+ if(table.closest('details'))continue;
+ let rows=Array.from(table.rows).map(row=>Array.from(row.cells).map(x=>x.textContent));
+ if(rows.length>45){para('Table excerpt · first 44 data rows of '+(rows.length-1));rows=rows.slice(0,45)}
+ let cols=rows[0].length;
+ if(cols>8||rows.some(row=>row.join(' ').length>105)){rows.forEach(row=>para(row.join('   |   ')));continue}
+ let weights=rows[0].map((_,j)=>Math.max(5,...rows.map(row=>row[j].length+2))),sum=weights.reduce((a,b)=>a+b);
+ function rowPrint(row,head,alt){let x=76;g.fillStyle=head?'#16443d':alt?'#eff6f2':'#fafcf9';g.fillRect(76,y,1038,41);g.fillStyle=head?'white':'#103735';g.font=(head?'bold ':'')+'21px Arial';row.forEach((v,j)=>{let w=1038*weights[j]/sum;g.fillText(v,x+9,y+28,w-16);x+=w});y+=41}
+ y+=12;fit(84);rows.forEach((r,j)=>{if(y+43>1535){finish();begin();if(j)rowPrint(rows[0],true)}rowPrint(r,!j,j%2)});y+=12
+ }
+ let figs=[...root.querySelectorAll('canvas')];
+ if(figs.length){
+ let w=figs.length>1?325:490,h=w*figs[0].height/figs[0].width;fit(h+56);
+ if(figs.length===3){['Logistic regression','k-NN','Decision tree'].forEach((n,j)=>label(n,80+350*j,y+21,22));y+=38}
+ figs.forEach((img,j)=>{let x=figs.length===1?310:80+350*j;g.fillStyle='#103b36';g.fillRect(x,y,w,h);g.drawImage(img,x,y,w,h)});y+=h+19
+ }
+ if(i===2)para('Board from top to bottom, stars = S and moons = M\\n'.replace('\\n','\n')+Array.from({length:5},(_,r)=>Array.from(root.querySelectorAll('.grid4 button')).map(b=>b.children[r].classList.contains('moon4')?'M':b.children[r].classList.contains('star4')?'S':'·').join('       ')).join('\n'));
+ y+=15;heading('03     /     Interpretation');
+ para(['Exact backtracking decides feasibility. Genetic search can leave unresolved conflicts. Shared groups and teachers define constraints.','Sample standard deviation uses n − 1. Unreachable pairs are excluded from route averages.','Depth-limited values estimate positions beyond the horizon. Only terminal positions have exact game outcomes.','Each counterexample satisfies every premise and falsifies the query. Inconsistent premises entail all queries.','Scores refer to the displayed split. Try new seeds before drawing a general conclusion. Compare the gap between train and evaluation scores.','Certainty factors are signed support scores, not calibrated probabilities.','A local definition overrides inherited values. Missing information remains unknown.','Squared error falls or remains constant under Lloyd updates. A fixed point need not be a global optimum.','Times depend on device and browser. Compare visits and priority comparisons on identical grids.','Q-learning uses a negative step cost. Match the replay cost against UCS before claiming an optimal delivery.'][i]);
+ finish();
+ let u=URL.createObjectURL(new Blob([pdfBytes5(pages)],{type:'application/pdf'})),a=document.createElement('a');
+ a.download='NeuroVerse-'+labNames[i].replaceAll(' ','-')+'.pdf';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);get('pdfStatus').textContent=pages.length+' PDF page'+(pages.length===1?'':'s')+' generated.'
+}
+function verify5(test){
+ test(realRows5[0].length===150&&realRows5[1].length===178,'Real datasets');
+ for(let w of [0,1]){let [a,b]=real5(w,105,0);test(a.length+b.length===realRows5[w].length&&b.every(r=>Math.max(Math.abs(r[0]),Math.abs(r[1]))<=1),'Data split')}
+ test(Math.abs(cf5('a = 0.8\nb = 0.5','a & b -> c @ 0.8','c').value-.4)<1e-8,'Rule weights');
+ test(cf5('a=1','a -> b @ -0.7','b').value===-.7,'Negative evidence');
+ test(semanticPath5('A - key=yes\nB A key=no\nC B','C','key').values[0][1]==='no','Override');
+ let caught=false;try{semanticPath5('A B\nB A','A','k')}catch{caught=true}test(caught,'Cycle');
+ let r=rng4(42),pick=()=>['P','Q','R','!R','!P'][Math.floor(5*r())],form=()=>pick()+[' & ',' | ',' -> ',' <-> '][Math.floor(4*r())]+pick();
+ for(let i=0;i<80;i++){let parts=[form(),form()],q=form();test(proof5(parts,q).entailed===(models4(parts.join(';'),q).bad===0),'Resolution vs table')}
+ let ga=ga5([[1,2],[0,2],[0,1]],2,.1,24,3);test(ga.best.c===1&&ga.history.every((p,i)=>!i||p[1]<=ga.history[i-1][1]),'Elite retention');
+ let pts=[[0,0,0],[.5,.1,.6],[.1,.2,.3],[.9,.4,.5]],u=centers5(pts,pts.slice(0,2));test(centers5(pts,u.next).sse<=u.sse+1e-10,'K-Means error');
+ for(let i=0;i<15;i++){let m=map5(12,i),a=gridSearch5(m,12,0),b=gridSearch5(m,12,1),c=gridSearch5(m,12,2);test(a[3]===b[3]&&b[3]===c[3]&&a[0]===b[0],'Heap vs list and UCS')}
+ let map=Array(63).fill(0),bot=learner5(map,6,205);bot.train(500,.2);test(bot.policy().cost===8&&bot.policy().reason==='Delivered','Courier policy');
+ test(urdu5.length===bank.length&&urdu5.every(q=>q.length===5),'Bilingual quiz')
+}
+
+return {city,show,advanced,course,verifyPlus,studio}})();</script></body></html>
